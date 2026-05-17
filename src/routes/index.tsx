@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MapPin, MessageCircle, Navigation, Star } from "lucide-react";
+import { Clock, Instagram, MapPin, MessageCircle, Navigation, Phone, Star } from "lucide-react";
 import heroFrango from "@/assets/hero-frango.jpg";
 import cardapioFrango from "@/assets/cardapio-frango.jpg";
 import cardapioCostela from "@/assets/cardapio-costela.jpg";
@@ -464,34 +464,104 @@ function Index() {
         </div>
       </section>
 
-      {/* RESERVA / CONTATO */}
+      {/* CONTATO */}
       <section className="bg-[var(--earth)] px-4 py-20 text-[var(--cream)]">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold text-[var(--mustard)] sm:text-5xl">
-            Faça sua reserva
-          </h2>
-          <p className="mt-4 text-[var(--cream)]/85 sm:text-lg">
-            Garanta o seu domingo. Receita de família, em poucas unidades.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <BtnPrimary href={WHATSAPP_URL}>🍗 Reservar agora pelo WhatsApp</BtnPrimary>
+        <div className="mx-auto max-w-5xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[var(--mustard)]">
+              Contato
+            </p>
+            <h2 className="text-3xl font-bold text-[var(--cream)] sm:text-4xl md:text-5xl">
+              Fale com a gente
+            </h2>
+            <p className="mt-3 text-[var(--cream)]/80">
+              Reserve seu domingo ou tire suas dúvidas. Estamos aqui para você!
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-3">
+            {/* WhatsApp */}
             <a
-              href={IFOOD_URL}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center rounded-2xl border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-6 text-center backdrop-blur transition hover:bg-[var(--cream)]/10"
+            >
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white">
+                <MessageCircle className="h-7 w-7" />
+              </div>
+              <h3 className="text-lg font-bold text-[var(--cream)]">WhatsApp</h3>
+              <p className="mt-1 text-sm text-[var(--cream)]/70">(41) 99111-8230</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--mustard)]">
+                <Phone className="h-3.5 w-3.5" />
+                Enviar mensagem
+              </span>
+            </a>
+
+            {/* Endereço */}
+            <a
+              href="https://maps.google.com/?q=Rua+Roberto+Koch,+418,+Lindóia,+Curitiba+-+PR"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center rounded-2xl border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-6 text-center backdrop-blur transition hover:bg-[var(--cream)]/10"
+            >
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--mustard)] text-[#3a1d0c]">
+                <MapPin className="h-7 w-7" />
+              </div>
+              <h3 className="text-lg font-bold text-[var(--cream)]">Endereço</h3>
+              <p className="mt-1 text-sm text-[var(--cream)]/70">
+                Rua Roberto Koch, 418
+                <br />
+                Lindóia, Curitiba/PR
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--mustard)]">
+                <Navigation className="h-3.5 w-3.5" />
+                Ver no mapa
+              </span>
+            </a>
+
+            {/* Horário */}
+            <div className="flex flex-col items-center rounded-2xl border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-6 text-center backdrop-blur">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                <Clock className="h-7 w-7" />
+              </div>
+              <h3 className="text-lg font-bold text-[var(--cream)]">Horário</h3>
+              <p className="mt-1 text-sm text-[var(--cream)]/70">
+                Domingo
+                <br />
+                09:00 — 15:00
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-accent/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+                Poucas unidades
+              </span>
+            </div>
+          </div>
+
+          {/* CTA principal */}
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <BtnPrimary href={WHATSAPP_URL}>
+              <MessageCircle className="h-5 w-5" />
+              Reservar pelo WhatsApp
+            </BtnPrimary>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Rua+Roberto+Koch,+418,+Lindóia,+Curitiba+-+PR"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--cream)] px-6 py-3 text-base font-bold text-[var(--cream)] transition hover:bg-[var(--cream)] hover:text-primary sm:px-8 sm:py-4 sm:text-lg"
             >
-              📱 Pedir no iFood
+              <Navigation className="h-5 w-5" />
+              Como chegar
             </a>
           </div>
+
           <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 text-[var(--cream)]/90 hover:text-[var(--mustard)]"
+            className="mt-8 flex items-center justify-center gap-2 text-[var(--cream)]/90 hover:text-[var(--mustard)]"
           >
             <Instagram className="h-5 w-5" />
-            <span>📸 Siga no Instagram: @assadostiacida</span>
+            <span>@assadostiacida</span>
           </a>
         </div>
       </section>
