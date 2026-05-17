@@ -368,6 +368,81 @@ function Index() {
         </div>
       </section>
 
+      {/* PEDIR PELO IFOOD */}
+      <section className="px-4 py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-accent">
+              Delivery
+            </p>
+            <h2 className="text-3xl font-bold text-[var(--mustard)] sm:text-4xl md:text-5xl">
+              Peça pelo iFood
+            </h2>
+            <p className="mt-3 text-base text-foreground/80 sm:text-lg">
+              Receba os assados da Tia Cida no conforto da sua casa. Rápido, fácil e com entrega segura.
+            </p>
+          </div>
+
+          <div className="grid items-center gap-8 md:grid-cols-2">
+            {/* QR Code */}
+            <div className="flex flex-col items-center rounded-3xl border-2 border-dashed border-[#EA1D2C]/30 bg-card p-8 text-center shadow-md">
+              <p className="mb-4 text-sm font-bold uppercase tracking-widest text-foreground/60">
+                Aponte a câmera do celular
+              </p>
+              <div className="rounded-2xl bg-white p-3 shadow-inner">
+                <img
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(IFOOD_URL)}`}
+                  alt="QR Code para pedir pelo iFood"
+                  className="h-48 w-48"
+                  width={200}
+                  height={200}
+                />
+              </div>
+              <p className="mt-4 text-sm text-foreground/70">
+                ou clique no botão ao lado
+              </p>
+            </div>
+
+            {/* Botão + passos */}
+            <div className="flex flex-col gap-6">
+              <a
+                href={IFOOD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#EA1D2C] px-8 py-4 text-lg font-bold text-white shadow-lg shadow-[#EA1D2C]/30 transition hover:scale-[1.02] hover:bg-[#c91927]"
+              >
+                <img
+                  src={ifoodLogo}
+                  alt="iFood"
+                  className="h-7 w-auto invert"
+                  width={120}
+                  height={40}
+                />
+                Abrir no iFood
+              </a>
+
+              <div className="flex flex-col gap-4">
+                {[
+                  { n: "1", t: "Abra o app iFood", d: "No celular ou computador" },
+                  { n: "2", t: "Busque \"Assados Tia Cida\"", d: "Encontre nosso restaurante" },
+                  { n: "3", t: "Escolha e peça", d: "Receba em casa com carinho" },
+                ].map((p) => (
+                  <div key={p.n} className="flex items-start gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EA1D2C] text-sm font-bold text-white">
+                      {p.n}
+                    </span>
+                    <div>
+                      <p className="font-bold text-foreground">{p.t}</p>
+                      <p className="text-sm text-foreground/70">{p.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* COMO FUNCIONA */}
       <section className="bg-[var(--earth)] px-4 py-20 text-[var(--cream)]">
         <div className="mx-auto max-w-5xl">
