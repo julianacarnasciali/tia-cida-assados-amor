@@ -45,6 +45,14 @@ export const Route = createFileRoute("/")({
           sameAs: ["https://instagram.com/assadostiacida"],
           priceRange: "$$",
           servesCuisine: "Brasileira",
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: "Sunday",
+              opens: "09:00",
+              closes: "15:00",
+            },
+          ],
         }),
       },
     ],
