@@ -10,6 +10,7 @@ import acompRisoto from "@/assets/acompanha-risoto.jpg";
 import acompBatatinhas from "@/assets/acompanha-batatinhas.jpg";
 import acompMaionese from "@/assets/acompanha-maionese.jpg";
 import comboFamilia from "@/assets/combo-familia.jpg";
+import ifoodLogo from "@/assets/ifood-logo.png";
 import logoPrincipal from "@/assets/logo-principal.jpg";
 
 export const Route = createFileRoute("/")({
