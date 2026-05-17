@@ -225,9 +225,15 @@ function Index() {
               href={IFOOD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--cream)] bg-[var(--cream)]/10 px-6 py-3 text-base font-bold text-[var(--cream)] backdrop-blur transition hover:bg-[var(--cream)] hover:text-primary sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--cream)] bg-[var(--cream)]/10 px-4 py-2.5 backdrop-blur transition hover:bg-[var(--cream)] hover:text-primary sm:px-5 sm:py-3"
             >
-              📱 Pedir pelo iFood
+              <img
+                src={ifoodLogo}
+                alt="iFood"
+                className="h-7 w-auto sm:h-8"
+                width={120}
+                height={40}
+              />
             </a>
           </div>
           <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent/90 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-foreground">
