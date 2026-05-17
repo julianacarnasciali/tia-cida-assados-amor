@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MessageCircle, Star } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Star } from "lucide-react";
 import heroFrango from "@/assets/hero-frango.jpg";
 import cardapioFrango from "@/assets/cardapio-frango.jpg";
 import cardapioCostela from "@/assets/cardapio-costela.jpg";
