@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MessageCircle, Star } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Star } from "lucide-react";
 import heroFrango from "@/assets/hero-frango.jpg";
 import cardapioFrango from "@/assets/cardapio-frango.jpg";
 import cardapioCostela from "@/assets/cardapio-costela.jpg";
@@ -466,12 +466,33 @@ function Index() {
             Assados Tia Cida — Comida caseira feita com amor
           </p>
           <p className="text-sm">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--mustard)]">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--mustard)]"
+            >
               Instagram: @assadostiacida
             </a>
             {"  |  "}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--mustard)]">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--mustard)]"
+            >
               WhatsApp: (41) 99111-8230
+            </a>
+          </p>
+          <p className="flex items-center justify-center gap-1 text-sm">
+            <MapPin className="h-4 w-4 text-[var(--mustard)]" />
+            <a
+              href="https://maps.google.com/?q=Rua+Roberto+Koch,+418,+Lindóia,+Curitiba+-+PR"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--mustard)]"
+            >
+              Rua Roberto Koch, 418 — Lindóia, Curitiba/PR
             </a>
           </p>
           <p className="text-xs uppercase tracking-widest text-[var(--mustard)]">
