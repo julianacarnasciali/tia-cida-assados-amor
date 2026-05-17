@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MapPin, MessageCircle, Star } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Navigation, Star } from "lucide-react";
 import heroFrango from "@/assets/hero-frango.jpg";
 import cardapioFrango from "@/assets/cardapio-frango.jpg";
 import cardapioCostela from "@/assets/cardapio-costela.jpg";
@@ -495,6 +495,15 @@ function Index() {
               Rua Roberto Koch, 418 — Lindóia, Curitiba/PR
             </a>
           </p>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Rua+Roberto+Koch,+418,+Lindóia,+Curitiba+-+PR"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex items-center gap-2 rounded-full border border-[var(--mustard)] px-4 py-1.5 text-sm font-semibold text-[var(--mustard)] transition hover:bg-[var(--mustard)] hover:text-[#3a1d0c]"
+          >
+            <Navigation className="h-4 w-4" />
+            Como chegar
+          </a>
           <p className="text-xs uppercase tracking-widest text-[var(--mustard)]">
             Poucas unidades por domingo
           </p>
