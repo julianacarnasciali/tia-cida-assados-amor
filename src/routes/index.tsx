@@ -14,6 +14,41 @@ import logoPrincipal from "@/assets/logo-principal.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Assados Tia Cida — Reserve seu domingo 🍗" },
+      { name: "description", content: "Assados caseiros de domingo com receita de família. Frango, costela, coxa e linguiça toscana artesanal. Reserve pelo WhatsApp — poucas unidades!" },
+      { property: "og:title", content: "Assados Tia Cida — Reserve seu domingo 🍗" },
+      { property: "og:description", content: "Assados caseiros com farofa secreta da família. Reserve pelo WhatsApp antes que acabe!" },
+      { property: "og:url", content: "/" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name: "Assados Tia Cida",
+          description:
+            "Assados caseiros de domingo com receita de família. Frango assado, costela, coxa com sobrecoxa e linguiça toscana artesanal.",
+          url: "/",
+          telephone: "+5541991118230",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Rua Roberto Koch, 418",
+            addressLocality: "Curitiba",
+            addressRegion: "PR",
+            addressCountry: "BR",
+          },
+          sameAs: ["https://instagram.com/assadostiacida"],
+          priceRange: "$$",
+          servesCuisine: "Brasileira",
+        }),
+      },
+    ],
+  }),
 });
 
 const WHATSAPP_URL =
