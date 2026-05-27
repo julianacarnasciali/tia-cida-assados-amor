@@ -61,7 +61,8 @@ export const Route = createFileRoute("/")({
 
 const WHATSAPP_URL =
   "https://wa.me/5541991118230?text=Ol%C3%A1!%20Tudo%20bem%3F%20Vi%20o%20site%20da%20Assados%20Tia%20Cida%20e%20quero%20fazer%20um%20pedido%20para%20o%20domingo.%20";
-const IFOOD_URL = "LINK_DO_IFOOD_AQUI";
+const IFOOD_URL =
+  "https://www.ifood.com.br/delivery/curitiba-pr/assados-tia-cida-lindoia/64e53525-279e-425a-8d62-d6d599e4c55c?utm_medium=share";
 const INSTAGRAM_URL = "https://instagram.com/assadostiacida";
 
 function BtnPrimary({
