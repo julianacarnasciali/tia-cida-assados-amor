@@ -144,34 +144,38 @@ function Index() {
     {
       img: cardapioFrango,
       nome: "Frango Assado",
+      alt: "Frango assado dourado e suculento do Assados Tia Cida em Curitiba, temperado com ervas frescas",
       unidade: "unidade",
       desc: "Frango assado douradinho, temperado com ervas frescas. Acompanha FAROFA SECRETA DA FAMÍLIA — grátis!",
     },
     {
       img: cardapioCostela,
       nome: "Costela Assada",
+      alt: "Costela assada caramelizada e caindo do osso do Assados Tia Cida em Curitiba",
       unidade: "kg",
       desc: "Costela assada no ponto, caramelizada, caindo do osso.",
     },
     {
       img: cardapioCoxa,
       nome: "Coxa com Sobrecoxa",
+      alt: "Coxa com sobrecoxa suculenta assada do Assados Tia Cida em Curitiba",
       unidade: "unidade",
       desc: "Coxa com sobrecoxa suculenta, assada até dourar com ervas.",
     },
     {
       img: cardapioLinguica,
       nome: "Espeto de Linguiça Toscana",
+      alt: "Espeto de linguiça toscana artesanal na grelha do Assados Tia Cida em Curitiba",
       unidade: "3 unidades",
       desc: "Linguiça toscana artesanal na grelha. Sabor de churrasco de domingo.",
     },
   ];
 
   const acomp = [
-    { img: acompFarofa, nome: "Farofa Especial", desc: "A famosa farofa da Tia Cida. Receita secreta da família!" },
-    { img: acompRisoto, nome: "Risoto de Frango", desc: "Risoto cremoso com frango desfiado, ervilha e milho." },
-    { img: acompBatatinhas, nome: "Mini Batatinhas Assadas", desc: "Batatinhas com casca, douradas no forno com alecrim." },
-    { img: acompMaionese, nome: "Maionese de Batatas", desc: "Maionese caseira tradicional, batatas selecionadas." },
+    { img: acompFarofa, nome: "Farofa Especial", alt: "Farofa especial secreta da família do Assados Tia Cida em Curitiba", desc: "A famosa farofa da Tia Cida. Receita secreta da família!" },
+    { img: acompRisoto, nome: "Risoto de Frango", alt: "Risoto cremoso de frango do Assados Tia Cida em Curitiba", desc: "Risoto cremoso com frango desfiado, ervilha e milho." },
+    { img: acompBatatinhas, nome: "Mini Batatinhas Assadas", alt: "Mini batatinhas assadas douradas com alecrim do Assados Tia Cida em Curitiba", desc: "Batatinhas com casca, douradas no forno com alecrim." },
+    { img: acompMaionese, nome: "Maionese de Batatas", alt: "Maionese de batatas caseira tradicional do Assados Tia Cida em Curitiba", desc: "Maionese caseira tradicional, batatas selecionadas." },
   ];
 
   const depoimentos = [
@@ -198,7 +202,7 @@ function Index() {
       <section className="relative isolate flex min-h-[92vh] items-center justify-center px-4 py-16 text-center">
         <img
           src={heroFrango}
-          alt="Frango assado dourado em prato de barro"
+          alt="Frango assado dourado e suculento do Assados Tia Cida em Curitiba, temperado com ervas frescas em prato de barro"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           width={1400}
           height={780}
@@ -253,7 +257,7 @@ function Index() {
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={item.img}
-                    alt={item.nome}
+                    alt={item.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
@@ -290,7 +294,7 @@ function Index() {
                 <div className="aspect-square overflow-hidden">
                   <img
                     src={a.img}
-                    alt={a.nome}
+                    alt={a.alt}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -320,7 +324,7 @@ function Index() {
             <div className="overflow-hidden rounded-3xl shadow-xl">
               <img
                 src={comboFamilia}
-                alt="Combo Família — mesa farta"
+                alt="Combo Família do Assados Tia Cida em Curitiba — mesa farta com frango assado, acompanhamentos e farofa secreta"
                 loading="lazy"
                 className="h-full max-h-[480px] w-full object-cover"
               />
