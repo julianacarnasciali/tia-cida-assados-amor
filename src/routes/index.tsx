@@ -144,34 +144,38 @@ function Index() {
     {
       img: cardapioFrango,
       nome: "Frango Assado",
+      alt: "Frango assado dourado e suculento do Assados Tia Cida em Curitiba, temperado com ervas frescas",
       unidade: "unidade",
       desc: "Frango assado douradinho, temperado com ervas frescas. Acompanha FAROFA SECRETA DA FAMÍLIA — grátis!",
     },
     {
       img: cardapioCostela,
       nome: "Costela Assada",
+      alt: "Costela assada caramelizada e caindo do osso do Assados Tia Cida em Curitiba",
       unidade: "kg",
       desc: "Costela assada no ponto, caramelizada, caindo do osso.",
     },
     {
       img: cardapioCoxa,
       nome: "Coxa com Sobrecoxa",
+      alt: "Coxa com sobrecoxa suculenta assada do Assados Tia Cida em Curitiba",
       unidade: "unidade",
       desc: "Coxa com sobrecoxa suculenta, assada até dourar com ervas.",
     },
     {
       img: cardapioLinguica,
       nome: "Espeto de Linguiça Toscana",
+      alt: "Espeto de linguiça toscana artesanal na grelha do Assados Tia Cida em Curitiba",
       unidade: "3 unidades",
       desc: "Linguiça toscana artesanal na grelha. Sabor de churrasco de domingo.",
     },
   ];
 
   const acomp = [
-    { img: acompFarofa, nome: "Farofa Especial", desc: "A famosa farofa da Tia Cida. Receita secreta da família!" },
-    { img: acompRisoto, nome: "Risoto de Frango", desc: "Risoto cremoso com frango desfiado, ervilha e milho." },
-    { img: acompBatatinhas, nome: "Mini Batatinhas Assadas", desc: "Batatinhas com casca, douradas no forno com alecrim." },
-    { img: acompMaionese, nome: "Maionese de Batatas", desc: "Maionese caseira tradicional, batatas selecionadas." },
+    { img: acompFarofa, nome: "Farofa Especial", alt: "Farofa especial secreta da família do Assados Tia Cida em Curitiba", desc: "A famosa farofa da Tia Cida. Receita secreta da família!" },
+    { img: acompRisoto, nome: "Risoto de Frango", alt: "Risoto cremoso de frango do Assados Tia Cida em Curitiba", desc: "Risoto cremoso com frango desfiado, ervilha e milho." },
+    { img: acompBatatinhas, nome: "Mini Batatinhas Assadas", alt: "Mini batatinhas assadas douradas com alecrim do Assados Tia Cida em Curitiba", desc: "Batatinhas com casca, douradas no forno com alecrim." },
+    { img: acompMaionese, nome: "Maionese de Batatas", alt: "Maionese de batatas caseira tradicional do Assados Tia Cida em Curitiba", desc: "Maionese caseira tradicional, batatas selecionadas." },
   ];
 
   const depoimentos = [
