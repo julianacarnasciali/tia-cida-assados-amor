@@ -202,7 +202,7 @@ function Index() {
       <section className="relative isolate flex min-h-[92vh] items-center justify-center px-4 py-16 text-center">
         <img
           src={heroFrango}
-          alt="Frango assado dourado em prato de barro"
+          alt="Frango assado dourado e suculento do Assados Tia Cida em Curitiba, temperado com ervas frescas em prato de barro"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           width={1400}
           height={780}
@@ -257,7 +257,7 @@ function Index() {
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={item.img}
-                    alt={item.nome}
+                    alt={item.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
@@ -294,7 +294,7 @@ function Index() {
                 <div className="aspect-square overflow-hidden">
                   <img
                     src={a.img}
-                    alt={a.nome}
+                    alt={a.alt}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -324,7 +324,7 @@ function Index() {
             <div className="overflow-hidden rounded-3xl shadow-xl">
               <img
                 src={comboFamilia}
-                alt="Combo Família — mesa farta"
+                alt="Combo Família do Assados Tia Cida em Curitiba — mesa farta com frango assado, acompanhamentos e farofa secreta"
                 loading="lazy"
                 className="h-full max-h-[480px] w-full object-cover"
               />
