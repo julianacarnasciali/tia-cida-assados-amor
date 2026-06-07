@@ -348,6 +348,65 @@ function Index() {
               tradição.
             </p>
           </article>
+
+          {/* DESTAQUES DA TRADIÇÃO */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[var(--mustard)]/20 bg-[var(--cream)]/10 p-6 backdrop-blur-sm transition hover:bg-[var(--cream)]/15">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mustard)] text-lg font-bold text-[var(--earth)]">
+                1
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                O Improviso que Virou Legado
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--cream)]/85">
+                A farofa secreta nasceu na última hora de um almoço de família,
+                quando a avó teve que criar com o que tinha na despensa. O sabor
+                foi tão inesquecível que virou receita oficial.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--mustard)]/20 bg-[var(--cream)]/10 p-6 backdrop-blur-sm transition hover:bg-[var(--cream)]/15">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mustard)] text-lg font-bold text-[var(--earth)]">
+                2
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Receita Secreta da Família
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--cream)]/85">
+                Passada de geração em geração, o tempero artesanal e a farofa
+                crocante seguem à risca os ensinamentos da nossa Avó, sem
+                atalhos industriais.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--mustard)]/20 bg-[var(--cream)]/10 p-6 backdrop-blur-sm transition hover:bg-[var(--cream)]/15">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mustard)] text-lg font-bold text-[var(--earth)]">
+                3
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Cozinha Artesanal, Não Industrial
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--cream)]/85">
+                Cada assado é preparado individualmente com fogo baixo, tempo e
+                dedicação. Não usamos linha de produção: usamos paciência e
+                carinho, como fazia a vó.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--mustard)]/20 bg-[var(--cream)]/10 p-6 backdrop-blur-sm transition hover:bg-[var(--cream)]/15">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mustard)] text-lg font-bold text-[var(--earth)]">
+                4
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Mais de 3 Décadas de Tradição
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--cream)]/85">
+                Há mais de 30 anos levando o verdadeiro sabor da tradição para
+                as mesas de Curitiba. Cada pedido carrega história, afeto e o
+                tempero caseiro que só o tempo ensina.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
