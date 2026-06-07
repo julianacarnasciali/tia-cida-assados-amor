@@ -307,6 +307,50 @@ function Index() {
         </div>
       </section>
 
+      {/* NOSSA HISTÓRIA */}
+      <section className="bg-[var(--earth)] px-4 py-20 text-[var(--cream)]">
+        <div className="mx-auto max-w-4xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[var(--mustard)]">
+              Nossa História
+            </p>
+            <h2 className="text-3xl font-bold text-[var(--cream)] sm:text-4xl md:text-5xl">
+              O Segredo da Farofa e a Tradição
+            </h2>
+          </div>
+          <article className="space-y-6 text-[var(--cream)]/90 sm:text-lg">
+            <p className="font-bold text-[var(--mustard)]">
+              De geração em geração: O segredo por trás do nosso tempero
+            </p>
+            <p>
+              Tudo começou na cozinha da nossa família, onde o domingo não era
+              apenas um dia da semana, mas um ritual de afeto. A nossa Avó sempre
+              acreditou que comida de verdade precisa de tempo, fogo baixo e,
+              acima de tudo, carinho.
+            </p>
+            <p>
+              Muita gente pergunta qual o segredo da nossa farofa crocante,
+              considerada por muitos a melhor do mundo. A verdade é que ela
+              nasceu de um improviso de tirar o fôlego! Há décadas, em um almoço
+              de batizado, nossa avó percebeu na última hora que a farinha de
+              mandioca e a de milho tinham acabado. Sem tempo para ir buscar
+              mais, ela decidiu usar a criatividade com o que tinha na despensa
+              da fazenda. O resultado foi uma surpresa tão maravilhosa e um
+              sabor tão único que a receita original foi deixada de lado para
+              sempre.
+            </p>
+            <p>
+              Hoje, trazemos essa mesma comida de vó para a sua mesa. Não somos
+              uma linha de produção industrial; somos uma cozinha artesanal que
+              preserva o tempero caseiro e a dedicação em cada unidade
+              produzida. Quando você reserva um assado conosco, está levando
+              para casa três décadas de história e o verdadeiro sabor da
+              tradição.
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* CARDÁPIO */}
       <section id="cardapio" className="px-4 py-20">
         <div className="mx-auto max-w-6xl">
