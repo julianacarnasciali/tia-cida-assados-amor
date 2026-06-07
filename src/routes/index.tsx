@@ -536,6 +536,78 @@ function Index() {
         </div>
       </section>
 
+      {/* DICAS PARA O ALMOÇO DE DOMINGO PERFEITO */}
+      <section className="bg-[var(--cream)]/60 px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle
+            eyebrow="Guia prático"
+            title="Dicas para o Almoço de Domingo Perfeito"
+            subtitle="Planeje um almoço inesquecível e aproveite o melhor da nossa região"
+          />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <article className="rounded-2xl bg-card p-6 shadow-md ring-1 ring-border transition hover:shadow-xl">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
+                1
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Reserve com Antecedência
+              </h3>
+              <p className="text-sm leading-relaxed text-foreground/85">
+                Trabalhamos com poucas unidades para manter o padrão de comida
+                feita com carinho, por isso nossos assados esgotam rapidamente.
+                Se você mora no Lindóia, Fanny, Guaíra ou Novo Mundo, recomendamos
+                garantir sua reserva via WhatsApp até sábado à tarde.
+              </p>
+            </article>
+
+            <article className="rounded-2xl bg-card p-6 shadow-md ring-1 ring-border transition hover:shadow-xl">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
+                2
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                O Acompanhamento que Não Pode Faltar
+              </h3>
+              <p className="text-sm leading-relaxed text-foreground/85">
+                Nosso frango assado é o par perfeito para uma maionese caseira
+                bem gelada. Mas, se a sua escolha for a costela que desmancha, é
+                obrigatório pedir uma porção extra da nossa farofa secreta —
+                aquela que nasceu do improviso da vovó e conquistou o mundo.
+              </p>
+            </article>
+
+            <article className="rounded-2xl bg-card p-6 shadow-md ring-1 ring-border transition hover:shadow-xl">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
+                3
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Retirada e Delivery Local
+              </h3>
+              <p className="text-sm leading-relaxed text-foreground/85">
+                Para quem busca frango assado perto de casa na região do Hauer,
+                Portão ou Xaxim, oferecemos um sistema de retirada rápida. Isso
+                garante que sua refeição chegue à mesa com aquele aroma irresistível
+                de tempero de família.
+              </p>
+            </article>
+
+            <article className="rounded-2xl bg-card p-6 shadow-md ring-1 ring-border transition hover:shadow-xl">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
+                4
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-[var(--mustard)]">
+                Preserve a Suculência
+              </h3>
+              <p className="text-sm leading-relaxed text-foreground/85">
+                Se não for consumir o assado imediatamente, mantenha-o fechado na
+                embalagem térmica. Isso preserva o calor e a textura, garantindo
+                que a experiência de um almoço tradicional seja completa, não
+                importa em qual bairro você esteja.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* COMO FUNCIONA */}
       <section className="bg-[var(--earth)] px-4 py-20 text-[var(--cream)]">
         <div className="mx-auto max-w-5xl">
