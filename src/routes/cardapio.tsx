@@ -4,6 +4,14 @@ import { Minus, Plus, ShoppingCart, ArrowLeft, MessageCircle } from "lucide-reac
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import frangoAsset from "@/assets/cardapio-frango.png.asset.json";
+import costelaAsset from "@/assets/cardapio-costela.png.asset.json";
+import coxaAsset from "@/assets/cardapio-coxa.png.asset.json";
+import linguicaAsset from "@/assets/cardapio-linguica.png.asset.json";
+import farofaAsset from "@/assets/acompanha-farofa.png.asset.json";
+import risotoAsset from "@/assets/acompanha-risoto.png.asset.json";
+import batatinhasAsset from "@/assets/acompanha-batatinhas.png.asset.json";
+import maioneseAsset from "@/assets/acompanha-maionese.png.asset.json";
 
 export const Route = createFileRoute("/cardapio")({
   component: CardapioPage,
@@ -37,7 +45,7 @@ const PRODUTOS: Produto[] = [
     desc: "Frango douradinho temperado com ervas frescas. Acompanha farofa secreta da família.",
     preco: 79.9,
     categoria: "Pratos Principais",
-    img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
+    img: frangoAsset.url,
   },
   {
     id: "costela-kg",
@@ -45,7 +53,7 @@ const PRODUTOS: Produto[] = [
     desc: "Costela bovina caramelizada, no ponto, caindo do osso.",
     preco: 119.9,
     categoria: "Pratos Principais",
-    img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    img: costelaAsset.url,
   },
   {
     id: "coxa-sobrecoxa",
@@ -53,7 +61,7 @@ const PRODUTOS: Produto[] = [
     desc: "Coxa suculenta assada até dourar com ervas e tempero caseiro.",
     preco: 32.9,
     categoria: "Pratos Principais",
-    img: "https://images.unsplash.com/photo-1604908554007-9d1ed3725cf6?auto=format&fit=crop&w=800&q=80",
+    img: coxaAsset.url,
   },
   {
     id: "linguica-toscana",
@@ -61,7 +69,7 @@ const PRODUTOS: Produto[] = [
     desc: "Linguiça artesanal na grelha. 3 unidades. Aquele sabor de churrasco.",
     preco: 28.0,
     categoria: "Pratos Principais",
-    img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
+    img: linguicaAsset.url,
   },
   {
     id: "farofa-secreta",
@@ -69,7 +77,7 @@ const PRODUTOS: Produto[] = [
     desc: "A famosa farofa crocante feita com a receita da Tia Cida.",
     preco: 18.0,
     categoria: "Acompanhamentos",
-    img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+    img: farofaAsset.url,
   },
   {
     id: "risoto-frango",
@@ -77,7 +85,7 @@ const PRODUTOS: Produto[] = [
     desc: "Risoto cremoso com frango desfiado, ervilha e milho.",
     preco: 24.0,
     categoria: "Acompanhamentos",
-    img: "https://images.unsplash.com/photo-1633964913849-96bb09cfc0aa?auto=format&fit=crop&w=800&q=80",
+    img: risotoAsset.url,
   },
   {
     id: "batatinhas",
@@ -85,7 +93,7 @@ const PRODUTOS: Produto[] = [
     desc: "Batatinhas com casca, douradas no forno com alecrim.",
     preco: 22.0,
     categoria: "Acompanhamentos",
-    img: "https://images.unsplash.com/photo-1573821663912-6df460f9c684?auto=format&fit=crop&w=800&q=80",
+    img: batatinhasAsset.url,
   },
   {
     id: "maionese-batata",
@@ -93,7 +101,7 @@ const PRODUTOS: Produto[] = [
     desc: "Maionese caseira tradicional com batatas selecionadas.",
     preco: 20.0,
     categoria: "Acompanhamentos",
-    img: "https://images.unsplash.com/photo-1625944525533-473f1b3d9684?auto=format&fit=crop&w=800&q=80",
+    img: maioneseAsset.url,
   },
   {
     id: "guarana-2l",
