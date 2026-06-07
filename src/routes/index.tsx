@@ -16,9 +16,9 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Assados Tia Cida — Reserve seu domingo 🍗" },
-      { name: "description", content: "Assados caseiros de domingo com receita de família. Frango, costela, coxa e linguiça toscana artesanal. Reserve pelo WhatsApp — poucas unidades!" },
-      { property: "og:title", content: "Assados Tia Cida — Reserve seu domingo 🍗" },
+      { title: "Melhor Frango Assado em Curitiba | Assados Tia Cida" },
+      { name: "description", content: "Frango assado, costela e combos feitos com receita de família. Reserve pelo WhatsApp — entregamos em Curitiba. Poucas unidades por semana!" },
+      { property: "og:title", content: "Melhor Frango Assado em Curitiba | Assados Tia Cida" },
       { property: "og:description", content: "Assados caseiros com farofa secreta da família. Reserve pelo WhatsApp antes que acabe!" },
       { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
@@ -217,7 +217,7 @@ function Index() {
             height={208}
           />
           <h1 className="text-4xl font-extrabold leading-tight text-[var(--cream)] drop-shadow-lg sm:text-5xl md:text-6xl">
-            Reserve seu domingo com a gente <span className="inline-block">🍗</span>
+            Melhor Frango Assado em Curitiba <span className="text-[var(--gold)]">|</span> Assados Tia Cida
           </h1>
           <p className="mt-5 max-w-xl text-base text-[var(--cream)]/90 sm:text-lg">
             Assados caseiros feitos com receita de família. Poucas unidades por
