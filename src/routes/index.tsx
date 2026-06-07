@@ -711,6 +711,64 @@ function Index() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="px-4 py-20">
+        <div className="mx-auto max-w-3xl">
+          <SectionTitle
+            eyebrow="Tire suas dúvidas"
+            title="Perguntas Frequentes"
+          />
+          <div className="space-y-6">
+            <article className="border-b border-[var(--mustard)]/15 pb-6">
+              <h3 className="text-xl font-bold text-[var(--mustard)]">
+                Quais bairros vocês atendem?
+              </h3>
+              <p className="mt-2 text-foreground/85">
+                Atendemos o <strong>Lindóia</strong> e região, abrangendo bairros
+                como <strong>Fanny, Guaíra, Hauer, Novo Mundo, Portão, Xaxim,
+                Capão Raso e Água Verde</strong>. Se você busca o melhor
+                <strong> frango assado perto de mim</strong> nestas localidades,
+                a Tia Cida é a sua melhor escolha.
+              </p>
+            </article>
+
+            <article className="border-b border-[var(--mustard)]/15 pb-6">
+              <h3 className="text-xl font-bold text-[var(--mustard)]">
+                Como funcionam as reservas?
+              </h3>
+              <p className="mt-2 text-foreground/85">
+                Para garantir o padrão de <strong>comida feita com carinho</strong>{" "}
+                e a máxima suculência, trabalhamos com <strong>poucas unidades</strong>.
+                Recomendamos que sua reserva seja feita via WhatsApp até sábado às 18h.
+              </p>
+            </article>
+
+            <article className="border-b border-[var(--mustard)]/15 pb-6">
+              <h3 className="text-xl font-bold text-[var(--mustard)]">
+                A comida chega quentinha?
+              </h3>
+              <p className="mt-2 text-foreground/85">
+                Sim! Utilizamos embalagens térmicas especiais que preservam o{" "}
+                <strong>tempero caseiro</strong> e o calor do assado. Seja para
+                retirada ou delivery na região do <strong>Hauer ou Portão</strong>,
+                sua refeição chega pronta para servir.
+              </p>
+            </article>
+
+            <article className="border-b border-[var(--mustard)]/15 pb-6">
+              <h3 className="text-xl font-bold text-[var(--mustard)]">
+                Qual o segredo da farofa?
+              </h3>
+              <p className="mt-2 text-foreground/85">
+                Nossa famosa farofa nasceu de um improviso da vovó e hoje é
+                considerada a melhor da região. É o acompanhamento indispensável
+                para quem não abre mão de um <strong>almoço de domingo tradicional</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* RESERVA / CONTATO */}
       <section className="bg-[var(--earth)] px-4 py-20 text-[var(--cream)]">
         <div className="mx-auto max-w-3xl text-center">
