@@ -29,22 +29,49 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Restaurant",
+          "@type": ["Restaurant", "LocalBusiness", "FoodEstablishment"],
+          "@id": "https://assadostiacida.com.br/#restaurant",
           name: "Assados Tia Cida",
+          alternateName: "Assados Tia Cida Lindoia",
           description:
-            "Assados caseiros de domingo com receita de família. Frango assado, costela, coxa com sobrecoxa e linguiça toscana artesanal.",
+            "Assados caseiros de domingo com receita de família em Curitiba. Frango assado, costela, coxa com sobrecoxa e linguiça toscana artesanal, com a famosa farofa secreta da Tia Cida.",
+          slogan: "O melhor frango assado de Curitiba — feito com receita de família",
           url: "/",
+          logo: "/src/assets/logo-principal.jpg",
+          image: [
+            "/src/assets/hero-frango.jpg",
+            "/src/assets/combo-familia.jpg",
+            "/src/assets/cardapio-frango.jpg",
+          ],
           telephone: "+5541991118230",
+          email: "contato@assadostiacida.com.br",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Rua Roberto Koch, 418",
             addressLocality: "Curitiba",
             addressRegion: "PR",
+            postalCode: "82120-160",
             addressCountry: "BR",
           },
-          sameAs: ["https://instagram.com/assadostiacida"],
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: -25.4060,
+            longitude: -49.3100,
+          },
+          areaServed: [
+            { "@type": "City", name: "Curitiba" },
+            { "@type": "AdministrativeArea", name: "Região Metropolitana de Curitiba" },
+          ],
+          sameAs: [
+            "https://instagram.com/assadostiacida",
+            "https://www.ifood.com.br/delivery/curitiba-pr/assados-tia-cida-lindoia/64e53525-279e-425a-8d62-d6d599e4c55c",
+          ],
           priceRange: "$$",
-          servesCuisine: "Brasileira",
+          currenciesAccepted: "BRL",
+          paymentAccepted: "Cash, Credit Card, Debit Card, Pix",
+          servesCuisine: ["Brasileira", "Caseira", "Assados"],
+          acceptsReservations: "True",
+          hasMap: "https://maps.google.com/?q=Rua+Roberto+Koch+418+Curitiba+PR",
           openingHoursSpecification: [
             {
               "@type": "OpeningHoursSpecification",
@@ -53,6 +80,46 @@ export const Route = createFileRoute("/")({
               closes: "15:00",
             },
           ],
+          potentialAction: {
+            "@type": "OrderAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate:
+                "https://www.ifood.com.br/delivery/curitiba-pr/assados-tia-cida-lindoia/64e53525-279e-425a-8d62-d6d599e4c55c",
+              inLanguage: "pt-BR",
+              actionPlatform: [
+                "http://schema.org/DesktopWebPlatform",
+                "http://schema.org/MobileWebPlatform",
+              ],
+            },
+            deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"],
+          },
+          hasMenu: {
+            "@type": "Menu",
+            name: "Cardápio Assados Tia Cida",
+            hasMenuSection: [
+              {
+                "@type": "MenuSection",
+                name: "Assados",
+                hasMenuItem: [
+                  { "@type": "MenuItem", name: "Frango Assado Inteiro", description: "Frango assado dourado, suculento e temperado com ervas frescas." },
+                  { "@type": "MenuItem", name: "Costela Assada", description: "Costela caramelizada, macia e caindo do osso." },
+                  { "@type": "MenuItem", name: "Coxa com Sobrecoxa", description: "Coxa e sobrecoxa assadas, douradas e suculentas." },
+                  { "@type": "MenuItem", name: "Linguiça Toscana Artesanal", description: "Linguiça artesanal grelhada no ponto certo." },
+                ],
+              },
+              {
+                "@type": "MenuSection",
+                name: "Acompanhamentos",
+                hasMenuItem: [
+                  { "@type": "MenuItem", name: "Farofa Secreta da Tia Cida" },
+                  { "@type": "MenuItem", name: "Risoto" },
+                  { "@type": "MenuItem", name: "Batatinhas Assadas" },
+                  { "@type": "MenuItem", name: "Maionese da Casa" },
+                ],
+              },
+            ],
+          },
         }),
       },
     ],
