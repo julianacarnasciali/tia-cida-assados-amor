@@ -505,11 +505,11 @@ function Index() {
                   Economia
                 </span>
                 <h3 className="text-2xl font-bold text-[var(--mustard)] sm:text-3xl">
-                  Combo Família
+                  Combo Família Tia Cida
                 </h3>
                 <p className="mt-3 text-foreground/85">
-                  Frango Assado + 2 acompanhamentos + Farofa secreta inclusa +
-                  Maionese. Tudo pronto pra mesa.
+                  Frango Assado + Maionese + Risoto e Farofa secreta inclusa. Tudo
+                  pronto pra mesa.
                 </p>
                 <BtnPrimary href={WHATSAPP_URL} className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
@@ -521,7 +521,7 @@ function Index() {
                   Economia
                 </span>
                 <h3 className="text-2xl font-bold text-[var(--mustard)] sm:text-3xl">
-                  Combo Plus
+                  Combo Churrasco de Domingo
                 </h3>
                 <p className="mt-3 text-foreground/85">
                   Costela Assada + 3 acompanhamentos. Pra quem quer caprichar
