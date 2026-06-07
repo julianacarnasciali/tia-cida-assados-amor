@@ -217,7 +217,7 @@ function Index() {
             height={208}
           />
           <h1 className="text-4xl font-extrabold leading-tight text-[var(--cream)] drop-shadow-lg sm:text-5xl md:text-6xl">
-            Reserve seu domingo com a gente <span className="inline-block">🍗</span>
+            Melhor Frango Assado em Curitiba <span className="text-[var(--gold)]">|</span> Assados Tia Cida
           </h1>
           <p className="mt-5 max-w-xl text-base text-[var(--cream)]/90 sm:text-lg">
             Assados caseiros feitos com receita de família. Poucas unidades por
