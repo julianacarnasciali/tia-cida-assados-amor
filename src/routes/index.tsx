@@ -524,7 +524,7 @@ function Index() {
                   Frango Assado + Maionese + Risoto e Farofa secreta inclusa. Tudo
                   pronto pra mesa.
                 </p>
-                <BtnPrimary href={WHATSAPP_URL} className="mt-5 w-full sm:w-auto">
+                <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
                 </BtnPrimary>
               </article>
