@@ -12,6 +12,8 @@ import farofaAsset from "@/assets/acompanha-farofa.png.asset.json";
 import risotoAsset from "@/assets/acompanha-risoto.png.asset.json";
 import batatinhasAsset from "@/assets/acompanha-batatinhas.png.asset.json";
 import maioneseAsset from "@/assets/acompanha-maionese.png.asset.json";
+import costelaSuinaAsset from "@/assets/cardapio-costela-suina.jpg.asset.json";
+import comboIndividualAsset from "@/assets/cardapio-combo-individual.jpg.asset.json";
 
 export const Route = createFileRoute("/cardapio")({
   component: CardapioPage,
@@ -47,11 +49,11 @@ const p = (id: string, nome: string, preco: number, categoria: Produto["categori
 const PRODUTOS: Produto[] = [
   p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Unidade. Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset.url),
   p("costela-boi", "Costela assada (boi)", 72.9, A, "Preço por kg.", costelaAsset.url),
-  p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaAsset.url),
+  p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaSuinaAsset.url),
   p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset.url),
   p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset.url),
   p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese."),
-  p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g."),
+  p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g.", comboIndividualAsset.url),
 
 
   p("farofinha", "Farofinha Tia Cida", 6.5, C, "", farofaAsset.url),
@@ -64,7 +66,6 @@ const PRODUTOS: Produto[] = [
   p("arroz-individual", "Porção de arroz – individual", 6.9, C),
   p("arroz-grande", "Porção de arroz – grande", 11.9, C),
   p("batata-assada", "Batata assada – 500 g", 9.9, C, "", batatinhasAsset.url),
-  p("pao-de-alho", "Pão de alho", 7.0, C, "Unidade."),
 
   p("coca-2l", "Coca-Cola Original ou Zero – 2 L", 15.9, B),
   p("coca-600", "Coca-Cola Original ou Zero – 600 ml", 10.0, B),
@@ -73,12 +74,10 @@ const PRODUTOS: Produto[] = [
   p("guarana-zero-200", "Guaraná Zero – 200 ml", 4.4, B),
   p("cini-200", "Cini Sabores – 200 ml", 3.5, B),
   p("cini-2l", "Cini Sabores – 2 L", 9.9, B),
-  p("sprite-zero-200", "Sprite Zero – 200 ml", 3.5, B),
   p("fanta-laranja-200", "Fanta Laranja – 200 ml", 3.5, B),
   p("agua-mineral", "Água mineral", 3.5, B),
   p("agua-serra-abacaxi", "Água da Serra abacaxi – 2 L", 9.9, B),
   p("brahma-350", "Brahma ou Brahma Zero – 350 ml", 5.5, B),
-  p("spaten-473", "Spaten – 473 ml", 15.9, B),
   p("heineken-350", "Heineken – 350 ml", 8.0, B),
   p("amstel-350", "Amstel – 350 ml", 6.0, B),
 
