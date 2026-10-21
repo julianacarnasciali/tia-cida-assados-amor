@@ -297,8 +297,9 @@ function Index() {
             Assados caseiros feitos com receita de família. Poucas unidades por
             domingo — reserve antecipado e garanta a sua.
           </p>
-          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
             <BtnPrimary href={WHATSAPP_URL}>🍗 Faça sua reserva pelo WhatsApp</BtnPrimary>
+            <BtnPrimary to="/cardapio">📋 Ver cardápio e preços</BtnPrimary>
             <a
               href={IFOOD_URL}
               target="_blank"
