@@ -200,7 +200,7 @@ function CardapioPage() {
   return (
     <main className="min-h-screen bg-background pb-32">
       {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--mustard)]/20 bg-[var(--cream)]/95 backdrop-blur">
+      <header className="border-b border-[var(--mustard)]/15 bg-[var(--cream)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <Link
             to="/"
@@ -214,9 +214,11 @@ function CardapioPage() {
           </h1>
           <div className="w-[100px]" />
         </div>
+      </header>
 
-        {/* Categorias */}
-        <div className="mx-auto max-w-5xl overflow-x-auto px-4 pb-3">
+      {/* Categorias */}
+      <div className="sticky top-0 z-30 border-b border-[var(--mustard)]/20 bg-[var(--cream)]/95 backdrop-blur">
+        <div className="mx-auto max-w-5xl overflow-x-auto px-4 py-3">
           <div className="flex gap-2">
             {CATEGORIAS.map((c) => {
               const ativo = c === categoria;
@@ -237,7 +239,7 @@ function CardapioPage() {
             })}
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Lista de produtos */}
       <section className="mx-auto max-w-5xl px-4 pt-6">
@@ -266,23 +268,23 @@ function CardapioPage() {
                     {p.desc}
                   </p>
                   <div className="mt-auto flex items-center justify-between pt-2">
-                    <span className="font-bold text-foreground">{brl(p.preco)}</span>
-                    <div className="flex items-center gap-2">
+                    <span className="text-xl font-extrabold text-primary sm:text-2xl">{brl(p.preco)}</span>
+                    <div className="flex items-center gap-3">
                       <button
                         onClick={() => dec(p.id)}
                         disabled={q === 0}
                         aria-label={`Remover um ${p.nome}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mustard)]/30 bg-background text-foreground disabled:opacity-40"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--mustard)]/30 bg-background text-foreground disabled:opacity-40"
                       >
-                        <Minus className="h-4 w-4" />
+                        <Minus className="h-5 w-5" />
                       </button>
-                      <span className="w-5 text-center text-sm font-bold">{q}</span>
+                      <span className="w-7 text-center text-base font-bold">{q}</span>
                       <button
                         onClick={() => inc(p.id)}
                         aria-label={`Adicionar um ${p.nome}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
                       >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="h-5 w-5" />
                       </button>
                     </div>
                   </div>
@@ -334,21 +336,21 @@ function CardapioPage() {
                           {q} × {brl(p.preco)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2.5">
                         <button
                           onClick={() => dec(p.id)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--mustard)]/30"
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--mustard)]/30"
                           aria-label="Diminuir"
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-5 w-5" />
                         </button>
-                        <span className="w-4 text-center text-sm font-bold">{q}</span>
+                        <span className="w-6 text-center text-base font-bold">{q}</span>
                         <button
                           onClick={() => inc(p.id)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"
                           aria-label="Aumentar"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-5 w-5" />
                         </button>
                       </div>
                     </li>

@@ -274,12 +274,6 @@ function Index() {
     <main className="overflow-x-hidden">
       {/* HERO */}
       <section className="relative isolate flex min-h-[92vh] items-center justify-center px-4 py-16 text-center">
-        <Link
-          to="/cardapio"
-          className="absolute right-4 top-4 z-10 rounded-full border border-[var(--cream)]/40 bg-[#3a1d0c]/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--cream)] backdrop-blur transition hover:bg-[var(--cream)] hover:text-primary sm:text-sm"
-        >
-          Ver Cardápio
-        </Link>
         <img
           src={heroFrango}
           alt="Frango assado dourado e suculento do Assados Tia Cida em Curitiba, temperado com ervas frescas em prato de barro"
@@ -303,8 +297,9 @@ function Index() {
             Assados caseiros feitos com receita de família. Poucas unidades por
             domingo — reserve antecipado e garanta a sua.
           </p>
-          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
             <BtnPrimary href={WHATSAPP_URL}>🍗 Faça sua reserva pelo WhatsApp</BtnPrimary>
+            <BtnPrimary to="/cardapio">📋 Ver cardápio e preços</BtnPrimary>
             <a
               href={IFOOD_URL}
               target="_blank"
