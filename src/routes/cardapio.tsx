@@ -14,6 +14,7 @@ import batatinhasAsset from "@/assets/acompanha-batatinhas.png.asset.json";
 import maioneseAsset from "@/assets/acompanha-maionese.png.asset.json";
 import costelaSuinaAsset from "@/assets/cardapio-costela-suina.jpg.asset.json";
 import comboIndividualAsset from "@/assets/cardapio-combo-individual.jpg.asset.json";
+import comboFamiliaAsset from "@/assets/cardapio-combo-familia.png.asset.json";
 
 export const Route = createFileRoute("/cardapio")({
   component: CardapioPage,
@@ -52,7 +53,7 @@ const PRODUTOS: Produto[] = [
   p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaSuinaAsset.url),
   p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset.url),
   p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset.url),
-  p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese."),
+  p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese.", comboFamiliaAsset.url),
   p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g.", comboIndividualAsset.url),
 
 
