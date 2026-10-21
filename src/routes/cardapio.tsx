@@ -266,23 +266,23 @@ function CardapioPage() {
                     {p.desc}
                   </p>
                   <div className="mt-auto flex items-center justify-between pt-2">
-                    <span className="font-bold text-foreground">{brl(p.preco)}</span>
-                    <div className="flex items-center gap-2">
+                    <span className="text-xl font-extrabold text-primary sm:text-2xl">{brl(p.preco)}</span>
+                    <div className="flex items-center gap-3">
                       <button
                         onClick={() => dec(p.id)}
                         disabled={q === 0}
                         aria-label={`Remover um ${p.nome}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mustard)]/30 bg-background text-foreground disabled:opacity-40"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--mustard)]/30 bg-background text-foreground disabled:opacity-40"
                       >
-                        <Minus className="h-4 w-4" />
+                        <Minus className="h-5 w-5" />
                       </button>
-                      <span className="w-5 text-center text-sm font-bold">{q}</span>
+                      <span className="w-7 text-center text-base font-bold">{q}</span>
                       <button
                         onClick={() => inc(p.id)}
                         aria-label={`Adicionar um ${p.nome}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
                       >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="h-5 w-5" />
                       </button>
                     </div>
                   </div>
