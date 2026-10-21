@@ -540,7 +540,7 @@ function Index() {
                   Costela Assada + 3 acompanhamentos. Pra quem quer caprichar
                   no almoço de domingo.
                 </p>
-                <BtnPrimary href={WHATSAPP_URL} className="mt-5 w-full sm:w-auto">
+                <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
                 </BtnPrimary>
               </article>
