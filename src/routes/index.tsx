@@ -135,23 +135,29 @@ const INSTAGRAM_URL = "https://instagram.com/assadostiacida";
 
 function BtnPrimary({
   href,
+  to,
   children,
   className = "",
 }: {
-  href: string;
+  href?: string;
+  to?: "/cardapio";
   children: React.ReactNode;
   className?: string;
 }) {
+  const cls =
+    "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:scale-[1.02] hover:bg-primary/90 sm:px-8 sm:py-4 sm:text-lg " +
+    className;
+
+  if (to) {
+    return (
+      <Link to={to} className={cls}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={
-        "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:scale-[1.02] hover:bg-primary/90 sm:px-8 sm:py-4 sm:text-lg " +
-        className
-      }
-    >
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
       {children}
     </a>
   );
@@ -518,7 +524,7 @@ function Index() {
                   Frango Assado + Maionese + Risoto e Farofa secreta inclusa. Tudo
                   pronto pra mesa.
                 </p>
-                <BtnPrimary href={WHATSAPP_URL} className="mt-5 w-full sm:w-auto">
+                <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
                 </BtnPrimary>
               </article>
@@ -534,7 +540,7 @@ function Index() {
                   Costela Assada + 3 acompanhamentos. Pra quem quer caprichar
                   no almoço de domingo.
                 </p>
-                <BtnPrimary href={WHATSAPP_URL} className="mt-5 w-full sm:w-auto">
+                <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
                 </BtnPrimary>
               </article>
