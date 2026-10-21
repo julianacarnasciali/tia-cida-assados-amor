@@ -334,21 +334,21 @@ function CardapioPage() {
                           {q} × {brl(p.preco)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2.5">
                         <button
                           onClick={() => dec(p.id)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--mustard)]/30"
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--mustard)]/30"
                           aria-label="Diminuir"
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-5 w-5" />
                         </button>
-                        <span className="w-4 text-center text-sm font-bold">{q}</span>
+                        <span className="w-6 text-center text-base font-bold">{q}</span>
                         <button
                           onClick={() => inc(p.id)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"
                           aria-label="Aumentar"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-5 w-5" />
                         </button>
                       </div>
                     </li>
