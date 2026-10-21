@@ -200,7 +200,7 @@ function CardapioPage() {
   return (
     <main className="min-h-screen bg-background pb-32">
       {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--mustard)]/20 bg-[var(--cream)]/95 backdrop-blur">
+      <header className="border-b border-[var(--mustard)]/15 bg-[var(--cream)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <Link
             to="/"
