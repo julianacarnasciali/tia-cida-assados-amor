@@ -237,7 +237,7 @@ function CardapioPage() {
             })}
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Lista de produtos */}
       <section className="mx-auto max-w-5xl px-4 pt-6">
