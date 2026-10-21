@@ -240,7 +240,7 @@ function Index() {
       img: cardapioLinguica,
       nome: "Espeto de Linguiça Toscana",
       alt: "Espeto de linguiça toscana artesanal na grelha do Assados Tia Cida em Curitiba",
-      unidade: "3 unidades",
+      unidade: "2 unidades",
       desc: "Linguiça toscana artesanal na grelha. Sabor de churrasco de domingo.",
     },
   ];
@@ -261,7 +261,7 @@ function Index() {
     {
       nome: "Roberto",
       texto:
-        "Comprei o Combo Família no domingo passado e foi sucesso absoluto. A costela desmanchava. Chegou tudo certinho nas embalagens. Virei cliente!",
+        "Comprei o Combo Churrasco no domingo passado e foi sucesso absoluto. A costela desmanchava. Chegou tudo certinho nas embalagens. Virei cliente!",
     },
     {
       nome: "Mariana",
