@@ -513,24 +513,9 @@ function Index() {
                   Economia
                 </span>
                 <h3 className="text-2xl font-bold text-[var(--mustard)] sm:text-3xl">
-                  Combo Família Tia Cida
-                </h3>
-                <p className="mt-3 text-foreground/85">
-                  Frango Assado + Maionese + Risoto e Farofa secreta inclusa. Tudo
-                  pronto pra mesa.
-                </p>
-                <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
-                  Quero esse combo!
-                </BtnPrimary>
-              </article>
-
-              <article className="relative rounded-3xl bg-card p-6 shadow-md ring-1 ring-border sm:p-8">
-                <span className="absolute -top-3 right-6 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground shadow">
-                  Economia
-                </span>
-                <h3 className="text-2xl font-bold text-[var(--mustard)] sm:text-3xl">
                   Combo Churrasco de Domingo
                 </h3>
+                <p className="mt-2 text-2xl font-extrabold text-primary">R$ 126,90</p>
                 <p className="mt-3 text-foreground/85">
                   Costela Assada + 3 acompanhamentos. Pra quem quer caprichar
                   no almoço de domingo.

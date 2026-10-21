@@ -29,494 +29,68 @@ export const Route = createFileRoute("/cardapio")({
 
 const WHATSAPP_NUMBER = "5541991118230";
 
-const u = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`;
-
-const IMG = {
-  espetinhos: u("1555939594-58d7cb561ad1"),
-  jantinhaSimples: u("1547592180-85f173990554"),
-  jantinha1: u("1600891964092-4316c288032e"),
-  jantinha2: u("1504674900247-0877df9cc836"),
-  comboIndividual: u("1544025162-d76694265947"),
-  comboCompleto: u("1600891964092-4316c288032e"),
-  arroz: u("1512058564366-18510be2db19"),
-  paoDeAlho: u("1547592180-85f173990554"),
-  coca2l: u("1622483767028-3f66f32aef97"),
-  coca: u("1554866585-cd94860890b7"),
-  guarana: u("1581636625402-29b2a704ef13"),
-  refriLata: u("1548839140-29a749e1cf4d"),
-  agua: u("1548839140-29a749e1cf4d"),
-  cervejaMug: u("1608270586620-248524c67de9"),
-  cervejaTaps: u("1567696911980-2eed69a46042"),
-  pudim: u("1551024506-0bccd828d307"),
-  brownieBrigadeiro: u("1606313564200-e75d5e30476c"),
-  brownie: u("1607920591413-4ec007e70023"),
-  guloseimas: u("1558961363-fa8fdf82db35"),
-  freegels: u("1582058091505-f87a2e55a40f"),
-};
-
 type Produto = {
   id: string;
   nome: string;
   desc: string;
   preco: number;
-  categoria:
-    | "Assados de Domingo"
-    | "Espetinhos"
-    | "Jantinhas e Combos"
-    | "Acompanhamentos"
-    | "Bebidas"
-    | "Sobremesas";
-  img: string;
+  categoria: "Assados de Domingo" | "Acompanhamentos" | "Bebidas" | "Sobremesas";
+  img?: string;
 };
 
+const A = "Assados de Domingo" as const;
+const C = "Acompanhamentos" as const;
+const B = "Bebidas" as const;
+const S = "Sobremesas" as const;
+const p = (id: string, nome: string, preco: number, categoria: Produto["categoria"], desc = "", img?: string): Produto => ({ id, nome, desc, preco, categoria, img });
+
 const PRODUTOS: Produto[] = [
-  // ── ASSADOS DE DOMINGO ─────────────────────────────────────────────
-  {
-    id: "frango-assado-farofa",
-    nome: "Frango Assado com Farofa",
-    desc: "Frango douradinho e suculento, temperado com ervas e servido com a farofinha da casa.",
-    preco: 59.9,
-    categoria: "Assados de Domingo",
-    img: frangoAsset.url,
-  },
-  {
-    id: "costela-boi-kg",
-    nome: "Costela de Boi (kg)",
-    desc: "Costela bovina assada lentamente, caramelizada e caindo do osso.",
-    preco: 72.9,
-    categoria: "Assados de Domingo",
-    img: costelaAsset.url,
-  },
-  {
-    id: "costela-suina-kg",
-    nome: "Costela Suína (kg)",
-    desc: "Costela suína suculenta, assada até aquele dourado perfeito de domingo.",
-    preco: 72.9,
-    categoria: "Assados de Domingo",
-    img: costelaAsset.url,
-  },
-  {
-    id: "coxa-sobrecoxa",
-    nome: "Coxa com Sobrecoxa",
-    desc: "Coxinha suculenta assada até dourar com ervas e tempero caseiro.",
-    preco: 12.9,
-    categoria: "Assados de Domingo",
-    img: coxaAsset.url,
-  },
-  {
-    id: "linguica-espeto-2un",
-    nome: "Linguiça no Espeto (2 un)",
-    desc: "Linguiça artesanal na grelha, porção com 2 unidades. Aquele sabor de churrasco.",
-    preco: 9.9,
-    categoria: "Assados de Domingo",
-    img: linguicaAsset.url,
-  },
+  p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Unidade. Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset.url),
+  p("costela-boi", "Costela assada (boi)", 72.9, A, "Preço por kg.", costelaAsset.url),
+  p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaAsset.url),
+  p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset.url),
+  p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset.url),
+  p("combo-churrasco", "Combo Churrasco de Domingo", 126.9, A, "Completo para a família toda."),
 
-  // ── ESPETINHOS ─────────────────────────────────────────────────────
-  {
-    id: "espetinho-carne",
-    nome: "Espetinho de Carne",
-    desc: "Carne macia e suculenta direto da grelha, no ponto certo.",
-    preco: 10.5,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-frango",
-    nome: "Espetinho de Frango",
-    desc: "Frango grelhado no espeto, dourado e bem temperado.",
-    preco: 8.5,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-coracao",
-    nome: "Espetinho de Coração",
-    desc: "Coração de galinha no espeto, o clássico que nunca sai de moda.",
-    preco: 9.5,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-queijo-coalho",
-    nome: "Espetinho de Queijo Coalho",
-    desc: "Queijo coalho na brasa, dourado por fora e cremoso por dentro.",
-    preco: 9.0,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-copa-lombo",
-    nome: "Espetinho de Copa Lombo",
-    desc: "Copa e lombo suculentos no espeto, com o tempero da casa.",
-    preco: 8.5,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-xixo",
-    nome: "Espetinho Xixo",
-    desc: "O clássico xixo direto da grelha, no ponto e bem dourado.",
-    preco: 9.5,
-    categoria: "Espetinhos",
-    img: IMG.espetinhos,
-  },
-  {
-    id: "espetinho-linguica-toscana",
-    nome: "Espetinho de Linguiça Toscana",
-    desc: "Linguiça toscana artesanal na grelha, suculenta e douradinha.",
-    preco: 9.9,
-    categoria: "Espetinhos",
-    img: linguicaAsset.url,
-  },
+  p("farofinha", "Farofinha Tia Cida", 6.5, C, "", farofaAsset.url),
+  p("risoto-250", "Risoto de frango cremoso – 250 g", 9.9, C, "", risotoAsset.url),
+  p("risoto-500", "Risoto de frango cremoso – 500 g", 19.9, C, "", risotoAsset.url),
+  p("maionese-branca-250", "Maionese branca caseira – 250 g", 8.9, C, "", maioneseAsset.url),
+  p("maionese-branca-500", "Maionese branca caseira – 500 g", 17.9, C, "", maioneseAsset.url),
+  p("maionese-colorida-250", "Maionese colorida caseira – 250 g", 8.9, C),
+  p("maionese-colorida-500", "Maionese colorida caseira – 500 g", 17.9, C),
+  p("arroz-individual", "Porção de arroz – individual", 6.9, C),
+  p("arroz-grande", "Porção de arroz – grande", 11.9, C),
+  p("batata-assada", "Batata assada – 500 g", 9.9, C, "", batatinhasAsset.url),
+  p("pao-de-alho", "Pão de alho", 7.0, C, "Unidade."),
 
-  // ── JANTINHAS E COMBOS ─────────────────────────────────────────────
-  {
-    id: "jantinha-simples",
-    nome: "Jantinha Simples",
-    desc: "Porção individual da casa, servida quentinha e caprichada.",
-    preco: 9.9,
-    categoria: "Jantinhas e Combos",
-    img: IMG.jantinhaSimples,
-  },
-  {
-    id: "jantinha-1-espetinho",
-    nome: "Jantinha + 1 Espetinho",
-    desc: "A jantinha da casa acompanhada de 1 espetinho da sua preferência.",
-    preco: 19.9,
-    categoria: "Jantinhas e Combos",
-    img: IMG.jantinha1,
-  },
-  {
-    id: "jantinha-2-espetinhos",
-    nome: "Jantinha + 2 Espetinhos",
-    desc: "A jantinha da casa acompanhada de 2 espetinhos da sua preferência.",
-    preco: 24.9,
-    categoria: "Jantinhas e Combos",
-    img: IMG.jantinha2,
-  },
-  {
-    id: "combo-individual",
-    nome: "Combo Individual",
-    desc: "Combo individual completo, perfeito pra uma pessoa sair satisfeita.",
-    preco: 29.9,
-    categoria: "Jantinhas e Combos",
-    img: IMG.comboIndividual,
-  },
-  {
-    id: "combo-churrasco-domingo-completo",
-    nome: "Combo Churrasco de Domingo Completo",
-    desc: "O combo completo pra mesa de domingo: churrasco e acompanhamentos pra família toda.",
-    preco: 126.9,
-    categoria: "Jantinhas e Combos",
-    img: IMG.comboCompleto,
-  },
+  p("coca-2l", "Coca-Cola Original ou Zero – 2 L", 15.9, B),
+  p("coca-600", "Coca-Cola Original ou Zero – 600 ml", 10.0, B),
+  p("coca-200", "Coca-Cola Original ou Zero – 200 ml", 4.0, B),
+  p("guarana-200", "Guaraná – 200 ml", 3.5, B),
+  p("guarana-zero-200", "Guaraná Zero – 200 ml", 4.4, B),
+  p("cini-200", "Cini Sabores – 200 ml", 3.5, B),
+  p("cini-2l", "Cini Sabores – 2 L", 9.9, B),
+  p("sprite-zero-200", "Sprite Zero – 200 ml", 3.5, B),
+  p("fanta-laranja-200", "Fanta Laranja – 200 ml", 3.5, B),
+  p("agua-mineral", "Água mineral", 3.5, B),
+  p("agua-serra-abacaxi", "Água da Serra abacaxi – 2 L", 9.9, B),
+  p("brahma-350", "Brahma ou Brahma Zero – 350 ml", 5.5, B),
+  p("spaten-473", "Spaten – 473 ml", 15.9, B),
+  p("heineken-350", "Heineken – 350 ml", 8.0, B),
+  p("amstel-350", "Amstel – 350 ml", 6.0, B),
 
-  // ── ACOMPANHAMENTOS ────────────────────────────────────────────────
-  {
-    id: "farofinha-tia-cida",
-    nome: "Farofinha Tia Cida",
-    desc: "A famosa farofa crocante feita com a receita secreta da família.",
-    preco: 6.5,
-    categoria: "Acompanhamentos",
-    img: farofaAsset.url,
-  },
-  {
-    id: "risoto-250g",
-    nome: "Risoto 250g",
-    desc: "Risoto cremoso da casa em porção de 250g.",
-    preco: 9.9,
-    categoria: "Acompanhamentos",
-    img: risotoAsset.url,
-  },
-  {
-    id: "risoto-500g",
-    nome: "Risoto 500g",
-    desc: "Risoto cremoso da casa em porção de 500g.",
-    preco: 19.9,
-    categoria: "Acompanhamentos",
-    img: risotoAsset.url,
-  },
-  {
-    id: "maionese-branca-250g",
-    nome: "Maionese Branca 250g",
-    desc: "Maionese caseira tradicional em porção de 250g.",
-    preco: 8.9,
-    categoria: "Acompanhamentos",
-    img: maioneseAsset.url,
-  },
-  {
-    id: "maionese-branca-500g",
-    nome: "Maionese Branca 500g",
-    desc: "Maionese caseira tradicional em porção de 500g.",
-    preco: 17.9,
-    categoria: "Acompanhamentos",
-    img: maioneseAsset.url,
-  },
-  {
-    id: "maionese-colorida-250g",
-    nome: "Maionese Colorida 250g",
-    desc: "Maionese colorida da casa em porção de 250g.",
-    preco: 8.9,
-    categoria: "Acompanhamentos",
-    img: maioneseAsset.url,
-  },
-  {
-    id: "maionese-colorida-500g",
-    nome: "Maionese Colorida 500g",
-    desc: "Maionese colorida da casa em porção de 500g.",
-    preco: 17.9,
-    categoria: "Acompanhamentos",
-    img: maioneseAsset.url,
-  },
-  {
-    id: "arroz-individual",
-    nome: "Arroz Individual",
-    desc: "Arroz soltinho e bem temperado, porção individual.",
-    preco: 6.9,
-    categoria: "Acompanhamentos",
-    img: IMG.arroz,
-  },
-  {
-    id: "arroz-grande",
-    nome: "Arroz Grande",
-    desc: "Arroz soltinho e bem temperado, porção grande.",
-    preco: 11.9,
-    categoria: "Acompanhamentos",
-    img: IMG.arroz,
-  },
-  {
-    id: "batata-assada-500g",
-    nome: "Batata Assada 500g",
-    desc: "Batatinhas com casca, douradas no forno com alecrim. 500g.",
-    preco: 9.9,
-    categoria: "Acompanhamentos",
-    img: batatinhasAsset.url,
-  },
-  {
-    id: "pao-de-alho",
-    nome: "Pão de Alho",
-    desc: "Pão de alho douradinho, direto da grelha pra mesa.",
-    preco: 7.0,
-    categoria: "Acompanhamentos",
-    img: IMG.paoDeAlho,
-  },
-
-  // ── BEBIDAS ────────────────────────────────────────────────────────
-  {
-    id: "coca-2l",
-    nome: "Coca-Cola Original ou Zero 2L",
-    desc: "Refrigerante gelado pra acompanhar o almoço de domingo.",
-    preco: 15.9,
-    categoria: "Bebidas",
-    img: IMG.coca2l,
-  },
-  {
-    id: "coca-600ml",
-    nome: "Coca-Cola Original ou Zero 600ml",
-    desc: "Refrigerante gelado no tamanho ideal pro seu combo.",
-    preco: 10.0,
-    categoria: "Bebidas",
-    img: IMG.coca,
-  },
-  {
-    id: "coca-200ml",
-    nome: "Coca-Cola Original ou Zero 200ml",
-    desc: "Aquele gostinho de coca geladinha em porção individual.",
-    preco: 4.0,
-    categoria: "Bebidas",
-    img: IMG.coca,
-  },
-  {
-    id: "guarana-200ml",
-    nome: "Guaraná 200ml",
-    desc: "Guaraná gelado, o clássico brasileiro do almoço de domingo.",
-    preco: 3.5,
-    categoria: "Bebidas",
-    img: IMG.guarana,
-  },
-  {
-    id: "guarana-zero-200ml",
-    nome: "Guaraná Zero 200ml",
-    desc: "Guaraná gelado sem açúcar, sabor completo.",
-    preco: 4.4,
-    categoria: "Bebidas",
-    img: IMG.guarana,
-  },
-  {
-    id: "cini-200ml",
-    nome: "Cini 200ml",
-    desc: "Guaraná Cini gelado em porção individual.",
-    preco: 3.5,
-    categoria: "Bebidas",
-    img: IMG.guarana,
-  },
-  {
-    id: "cini-2l",
-    nome: "Cini 2L",
-    desc: "Guaraná Cini gelado pra mesa toda compartilhar.",
-    preco: 9.9,
-    categoria: "Bebidas",
-    img: IMG.guarana,
-  },
-  {
-    id: "sprite-zero-200ml",
-    nome: "Sprite Zero 200ml",
-    desc: "Refrigerante de limão gelado, sem açúcar.",
-    preco: 3.5,
-    categoria: "Bebidas",
-    img: IMG.refriLata,
-  },
-  {
-    id: "fanta-laranja-200ml",
-    nome: "Fanta Laranja 200ml",
-    desc: "Refrigerante de laranja gelado e refrescante.",
-    preco: 3.5,
-    categoria: "Bebidas",
-    img: IMG.refriLata,
-  },
-  {
-    id: "agua-mineral",
-    nome: "Água Mineral",
-    desc: "Água mineral geladinha pra acompanhar.",
-    preco: 3.5,
-    categoria: "Bebidas",
-    img: IMG.agua,
-  },
-  {
-    id: "agua-serra-abacaxi-2l",
-    nome: "Água da Serra Abacaxi 2L",
-    desc: "Água com gás sabor abacaxi, refrescante e diferente.",
-    preco: 9.9,
-    categoria: "Bebidas",
-    img: IMG.agua,
-  },
-  {
-    id: "brahma-350ml",
-    nome: "Brahma 350ml",
-    desc: "Cerveja gelada pra brindar o domingo.",
-    preco: 5.5,
-    categoria: "Bebidas",
-    img: IMG.cervejaMug,
-  },
-  {
-    id: "spaten-473ml",
-    nome: "Spaten 473ml",
-    desc: "Cerveja artesanal lager gelada, 473ml.",
-    preco: 15.9,
-    categoria: "Bebidas",
-    img: IMG.cervejaTaps,
-  },
-  {
-    id: "heineken-350ml",
-    nome: "Heineken 350ml",
-    desc: "Cerveja premium gelada pra acompanhar os espetinhos.",
-    preco: 8.0,
-    categoria: "Bebidas",
-    img: IMG.cervejaTaps,
-  },
-  {
-    id: "amstel-350ml",
-    nome: "Amstel 350ml",
-    desc: "Cerveja gelada de sabor marcante, 350ml.",
-    preco: 6.0,
-    categoria: "Bebidas",
-    img: IMG.cervejaMug,
-  },
-
-  // ── SOBREMESAS ─────────────────────────────────────────────────────
-  {
-    id: "pudim-inteiro",
-    nome: "Pudim Inteiro",
-    desc: "Pudim de leite condensado cremoso com calda de caramelo, inteiro. Receita da vovó.",
-    preco: 35.0,
-    categoria: "Sobremesas",
-    img: IMG.pudim,
-  },
-  {
-    id: "pudim-medio",
-    nome: "Pudim Médio",
-    desc: "Pudim de leite condensado cremoso, porção média.",
-    preco: 10.0,
-    categoria: "Sobremesas",
-    img: IMG.pudim,
-  },
-  {
-    id: "pudim-mini",
-    nome: "Pudim Mini",
-    desc: "Pudim de leite condensado cremoso, tamanho mini pra fechar com chave de ouro.",
-    preco: 4.9,
-    categoria: "Sobremesas",
-    img: IMG.pudim,
-  },
-  {
-    id: "brownie-brigadeiro",
-    nome: "Brownie Brigadeiro",
-    desc: "Brownie cremoso de brigadeiro, feito na hora.",
-    preco: 8.0,
-    categoria: "Sobremesas",
-    img: IMG.brownieBrigadeiro,
-  },
-  {
-    id: "brownie-ninho",
-    nome: "Brownie Ninho",
-    desc: "Brownie cremoso com leite Ninho, simplesmente delicioso.",
-    preco: 8.0,
-    categoria: "Sobremesas",
-    img: IMG.brownie,
-  },
-  {
-    id: "brownie-prestigio",
-    nome: "Brownie Prestígio",
-    desc: "Brownie cremoso de chocolate com coco, sabores que combinam.",
-    preco: 8.0,
-    categoria: "Sobremesas",
-    img: IMG.brownie,
-  },
-  {
-    id: "pe-de-moleque",
-    nome: "Pé de Moleque",
-    desc: "Doce de amendoim caseiro, crocante e caramelizado.",
-    preco: 3.5,
-    categoria: "Sobremesas",
-    img: IMG.guloseimas,
-  },
-  {
-    id: "trento",
-    nome: "Trento",
-    desc: "Bombom de chocolate gelado pra fechar o almoço.",
-    preco: 3.5,
-    categoria: "Sobremesas",
-    img: IMG.brownieBrigadeiro,
-  },
-  {
-    id: "freegels",
-    nome: "Freegels",
-    desc: "Geladinho cremoso pra refrescar o domingo.",
-    preco: 2.5,
-    categoria: "Sobremesas",
-    img: IMG.freegels,
-  },
-  {
-    id: "pacoca",
-    nome: "Paçoca",
-    desc: "Paçoca de amendoim caseira, doce de feira.",
-    preco: 1.0,
-    categoria: "Sobremesas",
-    img: IMG.guloseimas,
-  },
+  p("pudim-inteiro", "Pudim de leite – inteiro", 35.0, S),
+  p("pudim-medio", "Pudim de leite – médio", 10.0, S),
+  p("pudim-mini", "Pudim de leite – mini", 4.9, S),
+  p("brownie", "Brownie", 8.0, S, "Brigadeiro, ninho com Nutella ou prestígio."),
+  p("pe-de-moleque", "Pé de moleque", 3.5, S, "Ao leite ou branco."),
+  p("trento", "Trento", 3.5, S),
+  p("freegels", "Freegels", 2.5, S),
+  p("pacoca", "Paçoca", 1.0, S),
 ];
 
-const CATEGORIAS = [
-  "Todos",
-  "Assados de Domingo",
-  "Espetinhos",
-  "Jantinhas e Combos",
-  "Acompanhamentos",
-  "Bebidas",
-  "Sobremesas",
-] as const;
+const CATEGORIAS = ["Todos", "Assados de Domingo", "Acompanhamentos", "Bebidas", "Sobremesas"] as const;
 
 const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -633,12 +207,16 @@ function CardapioPage() {
                 key={p.id}
                 className="flex gap-3 rounded-2xl border border-[var(--mustard)]/15 bg-card p-3 shadow-sm"
               >
-                <img
-                  src={p.img}
-                  alt={p.nome}
-                  loading="lazy"
-                  className="h-28 w-28 shrink-0 rounded-xl object-cover sm:h-32 sm:w-32"
-                />
+                {p.img ? (
+                  <img
+                    src={p.img}
+                    alt={p.nome}
+                    loading="lazy"
+                    className="h-28 w-28 shrink-0 rounded-xl object-cover sm:h-32 sm:w-32"
+                  />
+                ) : (
+                  <div aria-hidden className="flex h-28 w-28 shrink-0 items-center justify-center rounded-xl bg-[var(--mustard)]/10 text-3xl sm:h-32 sm:w-32">🍽️</div>
+                )}
                 <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-base font-bold text-[var(--mustard)] sm:text-lg">
                     {p.nome}
@@ -708,7 +286,7 @@ function CardapioPage() {
                   const q = qtd[p.id] ?? 0;
                   return (
                     <li key={p.id} className="flex items-center gap-3 py-3">
-                      <img src={p.img} alt="" className="h-12 w-12 rounded-md object-cover" />
+                      {p.img ? <img src={p.img} alt="" className="h-12 w-12 rounded-md object-cover" /> : <div aria-hidden className="flex h-12 w-12 items-center justify-center rounded-md bg-[var(--mustard)]/10">🍽️</div>}
                       <div className="flex-1">
                         <p className="text-sm font-semibold text-foreground">{p.nome}</p>
                         <p className="text-xs text-foreground/70">
