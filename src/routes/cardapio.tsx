@@ -50,7 +50,9 @@ const PRODUTOS: Produto[] = [
   p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaAsset.url),
   p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset.url),
   p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset.url),
-  p("combo-churrasco", "Combo Churrasco de Domingo", 126.9, A, "Completo para a família toda."),
+  p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese."),
+  p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g."),
+
 
   p("farofinha", "Farofinha Tia Cida", 6.5, C, "", farofaAsset.url),
   p("risoto-250", "Risoto de frango cremoso – 250 g", 9.9, C, "", risotoAsset.url),

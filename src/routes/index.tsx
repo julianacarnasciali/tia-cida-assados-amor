@@ -261,7 +261,7 @@ function Index() {
     {
       nome: "Roberto",
       texto:
-        "Comprei o Combo Churrasco no domingo passado e foi sucesso absoluto. A costela desmanchava. Chegou tudo certinho nas embalagens. Virei cliente!",
+        "Comprei o Combo Família no domingo passado e foi sucesso absoluto. A costela desmanchava. Chegou tudo certinho nas embalagens. Virei cliente!",
     },
     {
       nome: "Mariana",
@@ -513,13 +513,13 @@ function Index() {
                   Economia
                 </span>
                 <h3 className="text-2xl font-bold text-[var(--mustard)] sm:text-3xl">
-                  Combo Churrasco de Domingo
+                  Combo Família
                 </h3>
-                <p className="mt-2 text-2xl font-extrabold text-primary">R$ 126,90</p>
+                <p className="mt-2 text-2xl font-extrabold text-primary">R$ 89,90</p>
                 <p className="mt-3 text-foreground/85">
-                  Costela Assada + 3 acompanhamentos. Pra quem quer caprichar
-                  no almoço de domingo.
+                  Frango assado com farofa a parte, risoto e maionese
                 </p>
+
                 <BtnPrimary to="/cardapio" className="mt-5 w-full sm:w-auto">
                   Quero esse combo!
                 </BtnPrimary>
