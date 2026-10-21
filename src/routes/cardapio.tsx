@@ -214,9 +214,11 @@ function CardapioPage() {
           </h1>
           <div className="w-[100px]" />
         </div>
+      </header>
 
-        {/* Categorias */}
-        <div className="mx-auto max-w-5xl overflow-x-auto px-4 pb-3">
+      {/* Categorias */}
+      <div className="sticky top-0 z-30 border-b border-[var(--mustard)]/20 bg-[var(--cream)]/95 backdrop-blur">
+        <div className="mx-auto max-w-5xl overflow-x-auto px-4 py-3">
           <div className="flex gap-2">
             {CATEGORIAS.map((c) => {
               const ativo = c === categoria;
