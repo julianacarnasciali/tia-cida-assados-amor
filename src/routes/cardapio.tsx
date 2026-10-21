@@ -461,7 +461,7 @@ const PRODUTOS: Produto[] = [
   {
     id: "brownie-ninho",
     nome: "Brownie Ninho",
-    desc: "Brownie cremoso com leite Ninho, puro caconete.",
+    desc: "Brownie cremoso com leite Ninho, simplesmente delicioso.",
     preco: 8.0,
     categoria: "Sobremesas",
     img: IMG.brownie,
