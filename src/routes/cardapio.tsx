@@ -18,8 +18,6 @@ import comboFamiliaAsset from "@/assets/cardapio-combo-familia.png.asset.json";
 import pudimAsset from "@/assets/cardapio-pudim.jpg.asset.json";
 import porcaoArrozAsset from "@/assets/cardapio-porcao-arroz.jpg.asset.json";
 import maioneseColoridaAsset from "@/assets/cardapio-maionese-colorida.jpg.asset.json";
-import heinekenAsset from "@/assets/cardapio-heineken.jpg.asset.json";
-import guaranaAsset from "@/assets/cardapio-guarana.jpg.asset.json";
 
 export const Route = createFileRoute("/cardapio")({
   component: CardapioPage,
@@ -76,15 +74,15 @@ const PRODUTOS: Produto[] = [
   p("coca-2l", "Coca-Cola Original ou Zero – 2 L", 15.9, B),
   p("coca-600", "Coca-Cola Original ou Zero – 600 ml", 10.0, B),
   p("coca-200", "Coca-Cola Original ou Zero – 200 ml", 4.0, B),
-  p("guarana-200", "Guaraná – 200 ml", 3.5, B, "", guaranaAsset.url),
-  p("guarana-zero-200", "Guaraná Zero – 200 ml", 4.4, B, "", guaranaAsset.url),
+  p("guarana-200", "Guaraná – 200 ml", 3.5, B),
+  p("guarana-zero-200", "Guaraná Zero – 200 ml", 4.4, B),
   p("cini-200", "Cini Sabores – 200 ml", 3.5, B),
   p("cini-2l", "Cini Sabores – 2 L", 9.9, B),
   p("fanta-laranja-200", "Fanta Laranja – 200 ml", 3.5, B),
   p("agua-mineral", "Água mineral", 3.5, B),
   p("agua-serra-abacaxi", "Água da Serra abacaxi – 2 L", 9.9, B),
   p("brahma-350", "Brahma ou Brahma Zero – 350 ml", 5.5, B),
-  p("heineken-350", "Heineken – 350 ml", 8.0, B, "", heinekenAsset.url),
+  p("heineken-350", "Heineken – 350 ml", 8.0, B),
   p("amstel-350", "Amstel – 350 ml", 6.0, B),
 
   p("pudim-inteiro", "Pudim de leite – inteiro", 35.0, S, "", pudimAsset.url),
