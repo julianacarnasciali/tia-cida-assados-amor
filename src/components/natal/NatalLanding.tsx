@@ -496,7 +496,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
   return (
     <div
       id="topo"
-      className="natal-paper min-h-screen pb-24 font-sans text-cocoa lg:pb-0"
+      className="natal-paper min-h-screen pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] font-sans text-cocoa lg:pb-0"
     >
       {/* 1. Faixa de capacidade */}
       <p className="bg-wine-deep px-4 py-2.5 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.16em] text-wine-foreground sm:text-xs">
@@ -1351,21 +1351,23 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
       </footer>
 
       {/* CTA fixo no celular */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-cocoa/20 bg-ivory/95 px-4 py-3 backdrop-blur lg:hidden">
+      <nav
+        aria-label="Acesso ao pedido"
+        data-testid="pedido-fixo"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-cocoa/20 bg-ivory px-4 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] lg:hidden"
+      >
         <a
           href={destinoPedido}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-wine px-5 py-3.5 text-base font-extrabold text-wine-foreground shadow-lg"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-wine px-4 py-3 text-base font-extrabold leading-6 text-wine-foreground shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
         >
-          {totalItens > 0 ? (
-            <>
-              Finalizar pedido · {brl(total)}
-              <ArrowRight className="h-5 w-5" />
-            </>
-          ) : (
-            "Montar minha ceia"
-          )}
+          <span className="min-w-0 text-center text-wine-foreground">
+            {totalItens > 0
+              ? `Ver meu pedido · ${brl(total)}`
+              : "Montar minha ceia"}
+          </span>
+          <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
         </a>
-      </div>
+      </nav>
     </div>
   );
 }
