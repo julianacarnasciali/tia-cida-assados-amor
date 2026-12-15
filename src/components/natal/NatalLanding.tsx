@@ -13,12 +13,17 @@ import {
 import { cn } from "@/lib/utils";
 import { SITE_PRINCIPAL } from "@/lib/natal-site";
 import logoPrincipal from "@/assets/logo-principal.jpg";
-import mesaAsset from "@/assets/natal-mesa.jpg.asset.json";
-import frangoMesaAsset from "@/assets/natal-frango-mesa.jpg.asset.json";
-import frangoAssadoAsset from "@/assets/natal-frango-assado.jpg.asset.json";
-import coxaAsset from "@/assets/natal-coxa.jpg.asset.json";
-import pudimGrandeAsset from "@/assets/natal-pudim.jpg.asset.json";
-import miniFrango from "@/assets/natal-mini-frango.jpg.asset.json";
+import mesaAsset from "@/assets/frango-assado-recheado-farofa.jpg";
+import frangoMesaAsset from "@/assets/frango-assado-recheado-farofa.jpg";
+import frangoAssadoAsset from "@/assets/frango-assado-sem-recheio.jpg";
+import coxaAsset from "@/assets/coxa-sobrecoxa-assada.jpg";
+import pudimGrandeAsset from "@/assets/pudim-leite-condensado.jpg";
+import frangoSemRecheioFoto from "@/assets/frango-assado-sem-recheio.jpg";
+import frangoRecheadoFoto from "@/assets/frango-assado-recheado-farofa.jpg";
+import lomboFoto from "@/assets/lombo-suino-abacaxi-bacon.jpg";
+import lagartoFoto from "@/assets/lagarto-molho-madeira.jpg";
+import mousseFoto from "@/assets/mousse-maracuja.jpg";
+import paveFoto from "@/assets/pave-chocolate.jpg";
 import miniArroz from "@/assets/natal-mini-arroz.jpg.asset.json";
 import miniMaionese from "@/assets/natal-mini-maionese.jpg.asset.json";
 import miniMaioneseColorida from "@/assets/natal-mini-maionese-colorida.jpg.asset.json";
@@ -76,7 +81,7 @@ const COMBOS: Combo[] = [
     nome: "Combo Individual",
     preco: 46.9,
     serve: "1 pessoa",
-    img: coxaAsset.url,
+    img: coxaAsset,
     alt: "Coxa com sobrecoxa assada do Combo Individual da Assados Tia Cida em Curitiba",
     itens: [
       "1 coxa com sobrecoxa assada",
@@ -107,10 +112,10 @@ const COMBOS: Combo[] = [
     nome: "Combo Econômico Família",
     preco: 199.9,
     serve: "serve 4 a 6",
-    img: frangoMesaAsset.url,
+    img: frangoMesaAsset,
     alt: "Frango assado do Combo Econômico Família da Assados Tia Cida em Curitiba",
     itens: [
-      "1 frango assado recheado com farofa (aprox. 2,5 kg)",
+      "1 frango assado recheado com farofa (aprox. 2,2 a 2,5 kg)",
       "2 arrozes grandes à escolha (branco ou à grega)",
       "1 maionese de batata grande",
       "2 batatas assadas grandes",
@@ -140,11 +145,11 @@ const COMBOS: Combo[] = [
     nome: "Combo Ceia Completa",
     preco: 349.9,
     serve: "serve em média 8",
-    img: mesaAsset.url,
+    img: mesaAsset,
     alt: "Frango assado com acompanhamentos do Combo Ceia Completa da Assados Tia Cida em Curitiba",
     destaque: true,
     itens: [
-      "Frango assado recheado com farofa (aprox. 2,5 kg)",
+      "Frango assado recheado com farofa (aprox. 2,2 a 2,5 kg)",
       "1 carne à escolha entre lombo suíno com abacaxi e bacon (880 g) ou lagarto ao molho madeira (800 g)",
       "3 porções grandes de arroz à escolha (à grega ou branco)",
       "2 porções grandes de maionese de batata",
@@ -201,12 +206,12 @@ const a = (
 ): Avulso => (img ? { id, nome, preco, grupo, img } : { id, nome, preco, grupo });
 
 const AVULSOS: Avulso[] = [
-  a("frango-sem-recheio", "Frango assado aprox. 2,5 kg — sem recheio", 68.9, AV, miniFrango.url),
-  a("frango-recheado", "Frango assado aprox. 2,5 kg — recheado com farofa", 71.9, AV, miniFrango.url),
-  a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 49.9, AV),
-  a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 94.9, AV),
-  a("lagarto-400", "Lagarto ao molho madeira — 400 g", 54.9, AV),
-  a("lagarto-800", "Lagarto ao molho madeira — 800 g", 104.9, AV),
+  a("frango-sem-recheio", "Frango assado aprox. 2,2 a 2,5 kg — sem recheio", 68.9, AV, frangoSemRecheioFoto),
+  a("frango-recheado", "Frango assado aprox. 2,2 a 2,5 kg — recheado com farofa", 71.9, AV, frangoRecheadoFoto),
+  a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 49.9, AV, lomboFoto),
+  a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 94.9, AV, lomboFoto),
+  a("lagarto-400", "Lagarto ao molho madeira — 400 g", 54.9, AV, lagartoFoto),
+  a("lagarto-800", "Lagarto ao molho madeira — 800 g", 104.9, AV, lagartoFoto),
 
   a("arroz-branco-ind", "Arroz branco individual 150 g", 6.9, AC, miniArroz.url),
   a("arroz-branco-grande", "Arroz branco grande 350 g", 11.9, AC, miniArroz.url),
@@ -219,12 +224,12 @@ const AVULSOS: Avulso[] = [
   a("batatinha", "Batatinha assada aprox. 500 g", 9.9, AC, miniBatatinhas.url),
   a("farofinha", "Farofinha 100 g", 6.5, AC, miniFarofa.url),
 
-  a("pudim-ind", "Pudim individual aprox. 120 g", 10, SO, miniPudim.url),
-  a("pudim-grande", "Pudim grande 600 g", 40, SO, miniPudim.url),
-  a("mousse-ind", "Mousse de maracujá individual aprox. 120 g", 12, SO),
-  a("mousse-grande", "Mousse de maracujá grande 500 g", 45, SO),
-  a("pave-ind", "Pavê de chocolate individual aprox. 150 g", 15, SO),
-  a("pave-grande", "Pavê de chocolate grande 700 g", 55, SO),
+  a("pudim-ind", "Pudim individual aprox. 120 g", 10, SO, pudimGrandeAsset),
+  a("pudim-grande", "Pudim grande 600 g", 40, SO, pudimGrandeAsset),
+  a("mousse-ind", "Mousse de maracujá individual aprox. 120 g", 12, SO, mousseFoto),
+  a("mousse-grande", "Mousse de maracujá grande 500 g", 45, SO, mousseFoto),
+  a("pave-ind", "Pavê de chocolate individual aprox. 150 g", 15, SO, paveFoto),
+  a("pave-grande", "Pavê de chocolate grande 700 g", 55, SO, paveFoto),
 ];
 
 const GRUPOS: Grupo[] = [AV, AC, SO];
@@ -581,7 +586,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 className="absolute -right-3 -top-3 hidden h-full w-full border border-gold lg:block"
               />
               <img
-                src={mesaAsset.url}
+                src={mesaAsset}
                 alt="Frango assado dourado com risoto, maionese e farofa da Assados Tia Cida em Curitiba"
                 width={1248}
                 height={832}
@@ -589,7 +594,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 className="relative aspect-[4/3] w-full object-cover shadow-2xl shadow-cocoa/25 lg:aspect-[5/4]"
               />
               <img
-                src={pudimGrandeAsset.url}
+                src={pudimGrandeAsset}
                 alt="Fatia de pudim de leite da Assados Tia Cida"
                 width={700}
                 height={700}
@@ -1068,7 +1073,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
         {/* 7. Origem */}
         <section className="relative isolate overflow-hidden bg-cocoa text-ivory">
           <img
-            src={frangoAssadoAsset.url}
+            src={frangoAssadoAsset}
             alt="Frango assado dourado saindo do forno da Assados Tia Cida"
             loading="lazy"
             width={1392}
