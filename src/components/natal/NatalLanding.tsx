@@ -13,7 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { SITE_PRINCIPAL } from "@/lib/natal-site";
 import logoPrincipal from "@/assets/logo-principal.jpg";
-import mesaAsset from "@/assets/frango-assado-recheado-farofa.jpg";
+import mesaAsset from "@/assets/acompanhamentos-caseiros.jpg";
 import frangoMesaAsset from "@/assets/frango-assado-recheado-farofa.jpg";
 import frangoAssadoAsset from "@/assets/frango-assado-sem-recheio.jpg";
 import coxaAsset from "@/assets/coxa-sobrecoxa-assada.jpg";
@@ -146,7 +146,7 @@ const COMBOS: Combo[] = [
     preco: 349.9,
     serve: "serve em média 8",
     img: mesaAsset,
-    alt: "Frango assado com acompanhamentos do Combo Ceia Completa da Assados Tia Cida em Curitiba",
+    alt: "Acompanhamentos caseiros do Combo Ceia Completa da Assados Tia Cida em Curitiba",
     destaque: true,
     itens: [
       "Frango assado recheado com farofa (aprox. 2,2 a 2,5 kg)",
@@ -587,7 +587,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               />
               <img
                 src={mesaAsset}
-                alt="Frango assado dourado com risoto, maionese e farofa da Assados Tia Cida em Curitiba"
+                alt="Arroz, maionese, batatas e farofa caseiros da Assados Tia Cida"
                 width={1248}
                 height={832}
                 fetchPriority="high"
