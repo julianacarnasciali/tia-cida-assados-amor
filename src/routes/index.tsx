@@ -12,10 +12,24 @@ import acompBatatinhas from "@/assets/acompanha-batatinhas.jpg";
 import acompMaionese from "@/assets/acompanha-maionese.jpg";
 import comboFamilia from "@/assets/combo-familia.jpg";
 import logoPrincipal from "@/assets/logo-principal.jpg";
+import { NatalLanding } from "@/components/natal/NatalLanding";
+import { isNatalHost, NATAL_HOST, natalHead } from "@/lib/natal-site";
+import { getSiteVariant } from "@/lib/site-host.functions";
 
 export const Route = createFileRoute("/")({
-  component: Index,
-  head: () => ({
+  // No subdomínio natal.assadostiacida.com.br a raiz mostra a landing de Natal.
+  loader: async () => {
+    if (typeof window !== "undefined") {
+      return { natal: isNatalHost(window.location.hostname) };
+    }
+    try {
+      return await getSiteVariant();
+    } catch {
+      return { natal: false };
+    }
+  },
+  component: HomeOrNatal,
+  head: ({ loaderData }) => loaderData?.natal ? natalHead(`https://${NATAL_HOST}/`) : ({
     meta: [
       { title: "Melhor Frango Assado em Curitiba | Assados Tia Cida" },
       { name: "description", content: "Frango assado, costela e combos feitos com receita de família. Reserve pelo WhatsApp — entregamos em Curitiba. Poucas unidades por semana!" },
