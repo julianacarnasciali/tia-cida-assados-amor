@@ -27,6 +27,12 @@
   --color-sage: var(--sage);
   --color-earth: var(--earth);
   --color-cream: var(--cream);
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
+  --color-wine-foreground: var(--wine-foreground);
+  --color-gold: var(--gold);
+  --color-pine: var(--pine);
+  --color-whatsapp: var(--whatsapp);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -43,6 +49,14 @@
   --earth: oklch(0.395 0.062 50);          /* #6B4226 */
   --mustard: oklch(0.755 0.155 80);        /* #D4A017 */
   --sage: oklch(0.635 0.07 130);           /* #8A9A5B */
+
+  /* natal 2026 campaign */
+  --wine: oklch(0.38 0.13 12);
+  --wine-deep: oklch(0.28 0.11 12);
+  --wine-foreground: oklch(0.96 0.02 75);
+  --gold: oklch(0.80 0.13 85);
+  --pine: oklch(0.45 0.07 155);
+  --whatsapp: oklch(0.76 0.19 155);
 
   --background: var(--cream);
   --foreground: var(--earth);
