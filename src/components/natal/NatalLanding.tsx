@@ -656,8 +656,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                     </p>
                   )}
                   <img
-                    src={c.img}
-                    alt={c.alt}
+                    src={c.id === "ceia" ? (comboOp.ceia?.carne === 1 ? lagartoFoto : lomboFoto) : c.img}
+                    alt={c.id === "ceia" ? (comboOp.ceia?.carne === 1 ? "Lagarto ao molho madeira da Assados Tia Cida" : "Lombo suíno com abacaxi e bacon da Assados Tia Cida") : c.alt}
                     loading="lazy"
                     width={1200}
                     height={900}
