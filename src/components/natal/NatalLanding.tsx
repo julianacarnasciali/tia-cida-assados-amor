@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -1323,31 +1322,22 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
               Links úteis
             </p>
-            {standalone ? (
-              <>
-                <a
-                  href={`${SITE_PRINCIPAL}/`}
-                  className="flex items-center gap-1.5 hover:text-gold"
-                >
-                  Site da Tia Cida <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a
-                  href={`${SITE_PRINCIPAL}/cardapio`}
-                  className="flex items-center gap-1.5 hover:text-gold"
-                >
-                  Cardápio de domingo <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </>
-            ) : (
-              <>
-                <Link to="/" className="block hover:text-gold">
-                  Site da Tia Cida
-                </Link>
-                <Link to="/cardapio" className="block hover:text-gold">
-                  Cardápio de domingo
-                </Link>
-              </>
-            )}
+            <a
+              href={`${SITE_PRINCIPAL}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-gold"
+            >
+              Site da Tia Cida <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={`${SITE_PRINCIPAL}/cardapio`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-gold"
+            >
+              Cardápio de domingo <ArrowUpRight className="h-4 w-4" />
+            </a>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
