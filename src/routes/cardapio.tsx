@@ -4,18 +4,18 @@ import { Minus, Plus, ShoppingCart, ArrowLeft, MessageCircle } from "lucide-reac
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import frangoAsset from "@/assets/cardapio-frango.png.asset.json";
-import costelaAsset from "@/assets/cardapio-costela.png.asset.json";
-import coxaAsset from "@/assets/cardapio-coxa.png.asset.json";
-import linguicaAsset from "@/assets/cardapio-linguica.png.asset.json";
-import farofaAsset from "@/assets/acompanha-farofa.png.asset.json";
-import risotoAsset from "@/assets/acompanha-risoto.png.asset.json";
-import batatinhasAsset from "@/assets/acompanha-batatinhas.png.asset.json";
-import maioneseAsset from "@/assets/acompanha-maionese.png.asset.json";
+import frangoAsset from "@/assets/frango-assado-recheado-farofa.jpg";
+import costelaAsset from "@/assets/cardapio-costela.jpg";
+import coxaAsset from "@/assets/coxa-sobrecoxa-assada.jpg";
+import linguicaAsset from "@/assets/cardapio-linguica.jpg";
+import farofaAsset from "@/assets/acompanha-farofa.jpg";
+import risotoAsset from "@/assets/acompanha-risoto.jpg";
+import batatinhasAsset from "@/assets/acompanha-batatinhas.jpg";
+import maioneseAsset from "@/assets/acompanha-maionese.jpg";
 import costelaSuinaAsset from "@/assets/cardapio-costela-suina.jpg.asset.json";
-import comboIndividualAsset from "@/assets/cardapio-combo-individual.jpg.asset.json";
-import comboFamiliaAsset from "@/assets/cardapio-combo-familia.png.asset.json";
-import pudimAsset from "@/assets/cardapio-pudim.jpg.asset.json";
+import comboIndividualAsset from "@/assets/coxa-sobrecoxa-assada.jpg";
+import comboFamiliaAsset from "@/assets/combo-familia.jpg";
+import pudimAsset from "@/assets/pudim-leite-condensado.jpg";
 import porcaoArrozAsset from "@/assets/cardapio-porcao-arroz.jpg.asset.json";
 import maioneseColoridaAsset from "@/assets/cardapio-maionese-colorida.jpg.asset.json";
 
@@ -51,25 +51,25 @@ const S = "Sobremesas" as const;
 const p = (id: string, nome: string, preco: number, categoria: Produto["categoria"], desc = "", img?: string): Produto => ({ id, nome, desc, preco, categoria, img });
 
 const PRODUTOS: Produto[] = [
-  p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Unidade. Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset.url),
-  p("costela-boi", "Costela assada (boi)", 72.9, A, "Preço por kg.", costelaAsset.url),
+  p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Unidade aprox. 2,2 a 2,5 kg. Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset),
+  p("costela-boi", "Costela assada (boi)", 72.9, A, "Preço por kg.", costelaAsset),
   p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaSuinaAsset.url),
-  p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset.url),
-  p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset.url),
-  p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese.", comboFamiliaAsset.url),
-  p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g.", comboIndividualAsset.url),
+  p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset),
+  p("linguica-espeto", "Linguiça no espeto (2 unidades)", 9.9, A, "Porção.", linguicaAsset),
+  p("combo-familia", "Combo Família", 89.9, A, "Frango assado com farofa a parte, risoto e maionese.", comboFamiliaAsset),
+  p("combo-individual", "Combo individual", 29.9, A, "Coxa com sobrecoxa, risoto 250 g e maionese 250 g.", comboIndividualAsset),
 
 
-  p("farofinha", "Farofinha Tia Cida", 6.5, C, "", farofaAsset.url),
-  p("risoto-250", "Risoto de frango cremoso – 250 g", 9.9, C, "", risotoAsset.url),
-  p("risoto-500", "Risoto de frango cremoso – 500 g", 19.9, C, "", risotoAsset.url),
-  p("maionese-branca-250", "Maionese branca caseira – 250 g", 8.9, C, "", maioneseAsset.url),
-  p("maionese-branca-500", "Maionese branca caseira – 500 g", 17.9, C, "", maioneseAsset.url),
+  p("farofinha", "Farofinha Tia Cida", 6.5, C, "", farofaAsset),
+  p("risoto-250", "Risoto de frango cremoso – 250 g", 9.9, C, "", risotoAsset),
+  p("risoto-500", "Risoto de frango cremoso – 500 g", 19.9, C, "", risotoAsset),
+  p("maionese-branca-250", "Maionese branca caseira – 250 g", 8.9, C, "", maioneseAsset),
+  p("maionese-branca-500", "Maionese branca caseira – 500 g", 17.9, C, "", maioneseAsset),
   p("maionese-colorida-250", "Maionese colorida caseira – 250 g", 8.9, C, "", maioneseColoridaAsset.url),
   p("maionese-colorida-500", "Maionese colorida caseira – 500 g", 17.9, C, "", maioneseColoridaAsset.url),
   p("arroz-individual", "Porção de arroz – individual", 6.9, C, "", porcaoArrozAsset.url),
   p("arroz-grande", "Porção de arroz – grande", 11.9, C, "", porcaoArrozAsset.url),
-  p("batata-assada", "Batata assada – 500 g", 9.9, C, "", batatinhasAsset.url),
+  p("batata-assada", "Batata assada – 500 g", 9.9, C, "", batatinhasAsset),
 
   p("coca-2l", "Coca-Cola Original ou Zero – 2 L", 15.9, B),
   p("coca-600", "Coca-Cola Original ou Zero – 600 ml", 10.0, B),
@@ -85,9 +85,9 @@ const PRODUTOS: Produto[] = [
   p("heineken-350", "Heineken – 350 ml", 8.0, B),
   p("amstel-350", "Amstel – 350 ml", 6.0, B),
 
-  p("pudim-inteiro", "Pudim de leite – inteiro", 35.0, S, "", pudimAsset.url),
-  p("pudim-medio", "Pudim de leite – médio", 10.0, S, "", pudimAsset.url),
-  p("pudim-mini", "Pudim de leite – mini", 4.9, S, "", pudimAsset.url),
+  p("pudim-inteiro", "Pudim de leite – inteiro", 35.0, S, "", pudimAsset),
+  p("pudim-medio", "Pudim de leite – médio", 10.0, S, "", pudimAsset),
+  p("pudim-mini", "Pudim de leite – mini", 4.9, S, "", pudimAsset),
   p("brownie", "Brownie", 8.0, S, "Brigadeiro, ninho com Nutella ou prestígio."),
   p("pe-de-moleque", "Pé de moleque", 3.5, S, "Ao leite ou branco."),
   p("trento", "Trento", 3.5, S),
