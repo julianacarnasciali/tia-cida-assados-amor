@@ -7,11 +7,11 @@ export const SITE_PRINCIPAL = "https://assadostiacida.com.br";
 export const isNatalHost = (hostname: string) =>
   hostname.trim().toLowerCase() === NATAL_HOST;
 
-const TITULO = "Ceia de Natal 2026 em Curitiba | Assados Tia Cida";
+const TITULO = "Ceias de fim de ano em Curitiba | Assados Tia Cida";
 const DESCRICAO =
-  "Frango douradinho, acompanhamentos e sobremesas feitos por encomenda. Peça até 22/12 ou até o limite artesanal; retirada na loja em 24/12, das 14h às 18h.";
+  "Ceias de Natal e Ano Novo por encomenda. Natal: peça até 22/12, retirada em 24/12. Ano Novo: peça até 29/12, retirada em 31/12. Produção artesanal limitada.";
 const DESCRICAO_SOCIAL =
-  "A ceia da família, com o carinho de sempre. Monte seu pedido e envie pelo WhatsApp. Encomendas até 22/12, retirada na loja em 24/12.";
+  "A ceia da família, com o carinho de sempre. Monte seu pedido de Natal ou Ano Novo e envie pelo WhatsApp.";
 
 /** Metadados da campanha; `url` é o endereço público da página que os exibe. */
 export function natalHead(url: string) {
@@ -52,9 +52,9 @@ export function natalHead(url: string) {
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Menu",
-          name: "Ceia de Natal 2026 — Assados Tia Cida",
+          name: "Ceias de fim de ano — Assados Tia Cida",
           description:
-            "Combos e itens avulsos para a Ceia de Natal 2026, apenas para retirada na loja.",
+            "Combos e itens avulsos para as ceias de Natal e Ano Novo, apenas para retirada na loja.",
           inLanguage: "pt-BR",
           url,
           hasMenuSection: [

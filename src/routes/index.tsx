@@ -227,6 +227,11 @@ function SectionTitle({
   );
 }
 
+function HomeOrNatal() {
+  const { natal } = Route.useLoaderData();
+  return natal ? <NatalLanding standalone /> : <Index />;
+}
+
 function Index() {
   const cardapio = [
     {
