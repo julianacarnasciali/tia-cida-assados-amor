@@ -24,12 +24,6 @@ import lomboFoto from "@/assets/lombo-suino-abacaxi-bacon.jpg";
 import lagartoFoto from "@/assets/lagarto-molho-madeira.jpg";
 import mousseFoto from "@/assets/mousse-maracuja.jpg";
 import paveFoto from "@/assets/pave-chocolate.jpg";
-import miniArroz from "@/assets/natal-mini-arroz.jpg.asset.json";
-import miniMaionese from "@/assets/natal-mini-maionese.jpg.asset.json";
-import miniMaioneseColorida from "@/assets/natal-mini-maionese-colorida.jpg.asset.json";
-import miniBatatinhas from "@/assets/natal-mini-batatinhas.jpg.asset.json";
-import miniFarofa from "@/assets/natal-mini-farofa.jpg.asset.json";
-import miniPudim from "@/assets/natal-mini-pudim.jpg.asset.json";
 
 const WHATSAPP_NUMBER = "5541991118230";
 const TELEFONE = "(41) 99111-8230";
@@ -213,16 +207,16 @@ const AVULSOS: Avulso[] = [
   a("lagarto-400", "Lagarto ao molho madeira — 400 g", 54.9, AV, lagartoFoto),
   a("lagarto-800", "Lagarto ao molho madeira — 800 g", 104.9, AV, lagartoFoto),
 
-  a("arroz-branco-ind", "Arroz branco individual 150 g", 6.9, AC, miniArroz.url),
-  a("arroz-branco-grande", "Arroz branco grande 350 g", 11.9, AC, miniArroz.url),
-  a("arroz-grega-ind", "Arroz à grega individual 160 g", 7.9, AC, miniArroz.url),
-  a("arroz-grega-grande", "Arroz à grega grande 370 g", 13.9, AC, miniArroz.url),
-  a("maionese-trad-250", "Maionese de batata tradicional 250 g", 9.9, AC, miniMaionese.url),
-  a("maionese-trad-500", "Maionese de batata tradicional 500 g", 17.9, AC, miniMaionese.url),
-  a("maionese-colorida-250", "Maionese de batata colorida 250 g", 9.9, AC, miniMaioneseColorida.url),
-  a("maionese-colorida-500", "Maionese de batata colorida 500 g", 17.9, AC, miniMaioneseColorida.url),
-  a("batatinha", "Batatinha assada aprox. 500 g", 9.9, AC, miniBatatinhas.url),
-  a("farofinha", "Farofinha 100 g", 6.5, AC, miniFarofa.url),
+  a("arroz-branco-ind", "Arroz branco individual 150 g", 6.9, AC, mesaAsset),
+  a("arroz-branco-grande", "Arroz branco grande 350 g", 11.9, AC, mesaAsset),
+  a("arroz-grega-ind", "Arroz à grega individual 160 g", 7.9, AC, mesaAsset),
+  a("arroz-grega-grande", "Arroz à grega grande 370 g", 13.9, AC, mesaAsset),
+  a("maionese-trad-250", "Maionese de batata tradicional 250 g", 9.9, AC, mesaAsset),
+  a("maionese-trad-500", "Maionese de batata tradicional 500 g", 17.9, AC, mesaAsset),
+  a("maionese-colorida-250", "Maionese de batata colorida 250 g", 9.9, AC, mesaAsset),
+  a("maionese-colorida-500", "Maionese de batata colorida 500 g", 17.9, AC, mesaAsset),
+  a("batatinha", "Batatinha assada aprox. 500 g", 9.9, AC, mesaAsset),
+  a("farofinha", "Farofinha 100 g", 6.5, AC, mesaAsset),
 
   a("pudim-ind", "Pudim individual aprox. 120 g", 10, SO, pudimGrandeAsset),
   a("pudim-grande", "Pudim grande 600 g", 40, SO, pudimGrandeAsset),
