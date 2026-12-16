@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 
+import { receberPedido } from "./lib/captura-pedido";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -98,6 +99,7 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (url.pathname === "/api/pedidos/ceia") return receberPedido(request);
       const discovery = discoveryResponse(request, url);
       if (discovery) return discovery;
 
