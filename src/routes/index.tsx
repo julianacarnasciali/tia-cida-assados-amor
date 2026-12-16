@@ -13,13 +13,13 @@ import acompMaionese from "@/assets/acompanha-maionese.jpg";
 import comboFamilia from "@/assets/combo-familia.jpg";
 import logoPrincipal from "@/assets/logo-principal.jpg";
 import { NatalLanding } from "@/components/natal/NatalLanding";
-import { SITE_PRINCIPAL, natalHead } from "@/lib/natal-site";
+import { CEIA_CANONICAL, natalHead } from "@/lib/natal-site";
 
 export const Route = createFileRoute("/")({
   // Temporariamente, a página inicial recebe a campanha de fim de ano.
   loader: async () => ({ natal: true }),
   component: HomeOrNatal,
-  head: () => natalHead(`${SITE_PRINCIPAL}/`),
+  head: () => natalHead(CEIA_CANONICAL),
 });
 
 const WHATSAPP_URL =

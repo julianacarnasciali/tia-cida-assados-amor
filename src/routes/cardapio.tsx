@@ -19,17 +19,26 @@ import pudimAsset from "@/assets/pudim-leite-condensado.jpg";
 import porcaoArrozAsset from "@/assets/cardapio-porcao-arroz.jpg.asset.json";
 import maioneseColoridaAsset from "@/assets/cardapio-maionese-colorida.jpg.asset.json";
 
+const cardapioUrl = "https://assadostiacida.com.br/cardapio";
+const cardapioTitulo = "Cardápio de domingo em Curitiba | Assados Tia Cida";
+const cardapioDescricao =
+  "Veja preços de frango assado, costela, combos e acompanhamentos da Assados Tia Cida no Lindóia, em Curitiba. Monte seu pedido e reserve pelo WhatsApp.";
+
 export const Route = createFileRoute("/cardapio")({
   component: CardapioPage,
   head: () => ({
     meta: [
-      { title: "Cardápio Digital | Assados Tia Cida" },
-      { name: "description", content: "Monte seu pedido no cardápio digital da Assados Tia Cida e reserve com antecedência pelo WhatsApp." },
-      { property: "og:title", content: "Cardápio Digital | Assados Tia Cida" },
-      { property: "og:description", content: "Monte seu pedido e reserve seu assado de domingo pelo WhatsApp." },
+      { title: cardapioTitulo },
+      { name: "description", content: cardapioDescricao },
+      { property: "og:title", content: cardapioTitulo },
+      { property: "og:description", content: cardapioDescricao },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: cardapioUrl },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: "Assados Tia Cida" },
+      { property: "og:image", content: new URL(frangoAsset, cardapioUrl).href },
     ],
-    links: [{ rel: "canonical", href: "/cardapio" }],
+    links: [{ rel: "canonical", href: cardapioUrl }],
   }),
 });
 

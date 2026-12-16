@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NatalLanding } from "@/components/natal/NatalLanding";
-import { natalHead, SITE_PRINCIPAL } from "@/lib/natal-site";
+import { CEIA_CANONICAL, natalHead } from "@/lib/natal-site";
 
 export const Route = createFileRoute("/natal")({
   component: NatalPage,
-  head: () => natalHead(`${SITE_PRINCIPAL}/natal`),
+  head: () => natalHead(CEIA_CANONICAL),
 });
 
 function NatalPage() {

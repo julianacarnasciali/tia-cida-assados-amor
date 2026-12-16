@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
+import logo from "@/assets/logo-principal.jpg";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -74,19 +75,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Assados Tia Cida — Comida caseira feita com amor" },
-      { name: "description", content: "Assados caseiros de domingo com receita de família. Reserve pelo WhatsApp — poucas unidades por semana. com cardápio" },
       { name: "author", content: "Assados Tia Cida" },
-      { property: "og:title", content: "Assados Tia Cida — Comida caseira feita com amor" },
-      { property: "og:description", content: "Assados caseiros de domingo com receita de família. Reserve pelo WhatsApp — poucas unidades por semana. com cardápio" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Assados Tia Cida — Comida caseira feita com amor" },
-      { name: "twitter:description", content: "Assados caseiros de domingo com receita de família. Reserve pelo WhatsApp — poucas unidades por semana. com cardápio" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/610fb689-c2cf-420c-ae39-3d24621232c2/id-preview-7e4093d3--a2bd927e-6408-456a-831c-8c00f825608c.lovable.app-1779054260672.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/610fb689-c2cf-420c-ae39-3d24621232c2/id-preview-7e4093d3--a2bd927e-6408-456a-831c-8c00f825608c.lovable.app-1779054260672.png" },
     ],
     links: [
+      { rel: "icon", href: logo, type: "image/jpeg" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -107,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
