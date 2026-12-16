@@ -40,6 +40,8 @@ const RETIRADA_ANO_NOVO = "31/12/2026";
 const ENDERECO = "Rua Roberto Koch, 418, Lindóia, Curitiba/PR";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rua+Roberto+Koch+418+Lindoia+Curitiba+PR";
+const GOOGLE_BUSINESS_URL =
+  "https://www.google.com/maps/place/Assados+Tia+Cida/data=!4m2!3m1!1s0x0:0xbb098b35778d527b";
 const INSTAGRAM_URL = "https://instagram.com/assadostiacida";
 
 const wa = (texto: string) =>
@@ -564,9 +566,9 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               <em className="text-wine">com o carinho de sempre.</em>
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-cocoa/80">
-              Frango douradinho, acompanhamentos feitos na nossa cozinha e
-              sobremesas para dividir. Você escolhe; a gente prepara com receita
-              de família.
+              Encomende sua ceia de Natal ou Ano Novo em Curitiba. A gente
+              prepara frango assado, acompanhamentos e sobremesas com receita
+              de família. Você retira na loja, no Lindóia.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#ceia" className={btnPrimario}>
@@ -577,6 +579,15 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 Ver o cardápio
               </a>
             </div>
+            <a
+              href={GOOGLE_BUSINESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-wine underline decoration-wine/40 underline-offset-4 hover:decoration-wine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"
+            >
+              Ver avaliações no Google
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
           </div>
 
           <figure className="relative lg:col-span-7 lg:pl-10">
