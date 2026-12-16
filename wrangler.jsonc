@@ -3,5 +3,6 @@
   "name": "tia-cida-assados-amor",
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
   "main": "src/server.ts",
 }
