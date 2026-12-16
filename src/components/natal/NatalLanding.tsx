@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Close, Content } from "@radix-ui/react-dialog";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,7 +10,10 @@ import {
   Phone,
   Plus,
   Utensils,
+  X,
+  ZoomIn,
 } from "lucide-react";
+import { Dialog, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { SITE_PRINCIPAL } from "@/lib/natal-site";
 import logoPrincipal from "@/assets/logo-principal.jpg";
@@ -346,6 +350,68 @@ function QtyControl({
         <Plus className="h-4 w-4" />
       </button>
     </div>
+  );
+}
+
+function FotoDoPrato({ nome, imagem }: { nome: string; imagem: string }) {
+  return (
+    <Dialog>
+      <DialogTrigger
+        type="button"
+        aria-label={`Ampliar foto: ${nome}`}
+        className="group relative block size-16 cursor-zoom-in rounded-md bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine sm:size-[4.5rem]"
+      >
+        <img
+          src={imagem}
+          alt=""
+          loading="lazy"
+          width={72}
+          height={72}
+          className="size-full rounded-md object-cover"
+        />
+        <span className="absolute bottom-1 right-1 rounded-full bg-ivory p-1 text-wine shadow-sm">
+          <ZoomIn aria-hidden="true" className="size-3.5" />
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-full top-1/2 z-20 hidden w-56 -translate-y-1/2 pl-2 opacity-0 group-hover:opacity-100 group-data-[state=open]:invisible lg:block motion-safe:scale-95 motion-safe:transition-[opacity,scale] motion-safe:duration-200 motion-safe:group-hover:scale-100"
+        >
+          <img
+            src={imagem}
+            alt=""
+            loading="lazy"
+            width={216}
+            height={192}
+            className="aspect-square w-full rounded-lg border border-cocoa/15 bg-ivory object-cover shadow-xl"
+          />
+        </span>
+      </DialogTrigger>
+
+      <DialogPortal>
+        <DialogOverlay className="motion-reduce:animate-none" />
+        <Content
+          aria-describedby={undefined}
+          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-auto rounded-xl bg-ivory text-cocoa shadow-2xl focus:outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=open]:zoom-in-95 motion-safe:duration-200"
+        >
+          <header className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
+            <DialogTitle className="font-natal text-lg font-semibold sm:text-xl">
+              {nome}
+            </DialogTitle>
+            <Close
+              aria-label="Fechar foto"
+              className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-wine hover:bg-wine/10 focus-visible:outline-2 focus-visible:outline-wine"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </Close>
+          </header>
+          <img
+            src={imagem}
+            alt=""
+            className="max-h-[min(70dvh,42rem)] w-full object-contain"
+          />
+        </Content>
+      </DialogPortal>
+    </Dialog>
   );
 }
 
@@ -753,7 +819,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 </h2>
               </div>
               <p className="text-base leading-relaxed text-cocoa/75 lg:col-span-4 lg:col-start-9">
-                Complete um combo ou componha a ceia inteira item a item.
+                Complete um combo ou componha a ceia inteira item a item. Toque
+                ou clique na foto para ampliar.
               </p>
             </div>
 
@@ -784,18 +851,11 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                           )}
                         >
                           {av.img ? (
-                            <img
-                              src={av.img}
-                              alt=""
-                              loading="lazy"
-                              width={56}
-                              height={56}
-                              className="h-14 w-14 object-cover"
-                            />
+                            <FotoDoPrato nome={av.nome} imagem={av.img} />
                           ) : (
                             <div
                               aria-hidden
-                              className="flex h-14 w-14 items-center justify-center border border-cocoa/20 text-cocoa/45"
+                              className="flex size-16 items-center justify-center rounded-md border border-cocoa/20 text-cocoa/45 sm:size-[4.5rem]"
                             >
                               <Utensils className="h-5 w-5" strokeWidth={1.5} />
                             </div>
