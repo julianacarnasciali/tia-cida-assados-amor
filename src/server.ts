@@ -66,12 +66,54 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   return brandedErrorResponse();
 }
 
+const officialHost = "assadostiacida.com.br";
+const officialOrigin = `https://${officialHost}`;
+
+function discoveryResponse(request: Request, url: URL): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return;
+
+  if (url.pathname === "/robots.txt") {
+    return new Response(
+      request.method === "HEAD"
+        ? null
+        : `User-agent: *\nAllow: /\nSitemap: ${officialOrigin}/sitemap.xml\n`,
+      { headers: { "content-type": "text/plain; charset=utf-8" } },
+    );
+  }
+
+  if (url.pathname === "/sitemap.xml") {
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${officialOrigin}/</loc></url>
+  <url><loc>${officialOrigin}/cardapio</loc></url>
+</urlset>
+`;
+    return new Response(request.method === "HEAD" ? null : sitemap, {
+      headers: { "content-type": "application/xml; charset=utf-8" },
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      const discovery = discoveryResponse(request, url);
+      if (discovery) return discovery;
+
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const rawResponse = await handler.fetch(request, env, ctx);
+      const response = await normalizeCatastrophicSsrResponse(rawResponse);
+      if (url.hostname.endsWith(".workers.dev") && response.headers.get("content-type")?.includes("text/html")) {
+        const headers = new Headers(response.headers);
+        headers.set("x-robots-tag", "noindex");
+        return new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers,
+        });
+      }
+      return response;
     } catch (error) {
       console.error(error);
       return brandedErrorResponse();
