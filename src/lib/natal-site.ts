@@ -1,4 +1,5 @@
-import shareAsset from "@/assets/natal-compartilhar.jpg.asset.json";
+import shareImage from "@/assets/hero-frango.jpg";
+import logo from "@/assets/logo-principal.jpg";
 
 /** Subdomínio próprio da campanha: nele a landing de Natal ocupa a raiz "/". */
 export const NATAL_HOST = "natal.assadostiacida.com.br";
@@ -7,15 +8,17 @@ export const SITE_PRINCIPAL = "https://assadostiacida.com.br";
 export const isNatalHost = (hostname: string) =>
   hostname.trim().toLowerCase() === NATAL_HOST;
 
-const TITULO = "Ceias de fim de ano em Curitiba | Assados Tia Cida";
+export const CEIA_CANONICAL = `${SITE_PRINCIPAL}/`;
+
+const TITULO = "Ceias de Natal e Ano Novo 2026 em Curitiba | Assados Tia Cida";
 const DESCRICAO =
-  "Ceias de Natal e Ano Novo por encomenda. Natal: peça até 22/12, retirada em 24/12. Ano Novo: peça até 29/12, retirada em 31/12. Produção artesanal limitada.";
+  "Encomende sua ceia de Natal ou Ano Novo com frango assado, acompanhamentos e sobremesas. Retirada no Lindóia, em Curitiba, nos dias 24 e 31/12.";
 const DESCRICAO_SOCIAL =
   "A ceia da família, com o carinho de sempre. Monte seu pedido de Natal ou Ano Novo e envie pelo WhatsApp.";
 
 /** Metadados da campanha; `url` é o endereço público da página que os exibe. */
 export function natalHead(url: string) {
-  const imagem = `${SITE_PRINCIPAL}${shareAsset.url}`;
+  const imagem = new URL(shareImage, SITE_PRINCIPAL).href;
   return {
     meta: [
       { title: TITULO },
@@ -27,12 +30,12 @@ export function natalHead(url: string) {
       { property: "og:locale", content: "pt_BR" },
       { property: "og:site_name", content: "Assados Tia Cida" },
       { property: "og:image", content: imagem },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image:width", content: "1392" },
+      { property: "og:image:height", content: "752" },
       {
         property: "og:image:alt",
         content:
-          "Frango assado dourado com risoto, maionese e farofa da Assados Tia Cida",
+          "Frango assado dourado da Assados Tia Cida",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITULO },
@@ -51,12 +54,36 @@ export function natalHead(url: string) {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
+          "@type": "Restaurant",
+          "@id": `${SITE_PRINCIPAL}/#restaurant`,
+          name: "Assados Tia Cida",
+          url: `${SITE_PRINCIPAL}/`,
+          image: imagem,
+          logo: new URL(logo, SITE_PRINCIPAL).href,
+          telephone: "+55 41 99111-8230",
+          servesCuisine: "Brasileira",
+          hasMenu: { "@id": `${url}#menu-ceias` },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Rua Roberto Koch, 418, Lindóia",
+            addressLocality: "Curitiba",
+            addressRegion: "PR",
+            addressCountry: "BR",
+          },
+          sameAs: ["https://www.instagram.com/assadostiacida/"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
           "@type": "Menu",
+          "@id": `${url}#menu-ceias`,
           name: "Ceias de fim de ano — Assados Tia Cida",
           description:
             "Combos e itens avulsos para as ceias de Natal e Ano Novo, apenas para retirada na loja.",
           inLanguage: "pt-BR",
-          url,
+          url: `${url}#cardapio`,
           hasMenuSection: [
             {
               "@type": "MenuSection",
