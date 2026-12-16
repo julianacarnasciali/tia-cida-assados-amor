@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Close, Content } from "@radix-ui/react-dialog";
 import {
   ArrowRight,
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Dialog, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { origemDaSessao, type OrigemPedido } from "@/lib/origem-pedido";
 import { SITE_PRINCIPAL } from "@/lib/natal-site";
 import logoPrincipal from "@/assets/logo-principal.jpg";
 import mesaAsset from "@/assets/acompanhamentos-caseiros.jpg";
@@ -432,6 +433,15 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
   const [consent, setConsent] = useState(false);
   const [erros, setErros] = useState<string[]>([]);
   const [enviado, setEnviado] = useState(false);
+  const [registrando, setRegistrando] = useState(false);
+  const [registroFalhou, setRegistroFalhou] = useState(false);
+  const origem = useRef<OrigemPedido | null>(null);
+  const ultimoRegistro = useRef<{ resumo: string; id: string } | null>(null);
+  const envioEmAndamento = useRef(false);
+
+  useEffect(() => {
+    origem.current = origemDaSessao();
+  }, []);
 
   const natal = ocasiao === "natal";
 
@@ -483,9 +493,11 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
   const textoConsentimento =
     "Entendo que este pedido depende da confirmação da loja e do sinal de 50%.";
 
-  const enviar = () => {
+  const enviar = async () => {
+    if (envioEmAndamento.current) return;
     const lista: string[] = [];
     if (!nome.trim()) lista.push("Informe seu nome.");
+    if (nome.trim().length > 100) lista.push("Seu nome deve ter até 100 caracteres.");
 
     const fones = whatsapp.replace(/\D/g, "");
     if (fones.length < 10 || fones.length > 13) {
@@ -518,6 +530,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     linhas.push(`*WhatsApp:* ${whatsapp.trim()}`);
     linhas.push("");
 
+    const inicioItens = linhas.length;
     if (combosEscolhidos.length > 0) {
       linhas.push("*Combos:*");
       combosEscolhidos.forEach((c) => {
@@ -541,6 +554,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
       linhas.push("");
     }
 
+    const itens = linhas.slice(inicioItens).join("\n").trim();
+
     if (obs.trim()) {
       linhas.push(`*Observações:* ${obs.trim()}`);
       linhas.push("");
@@ -560,8 +575,47 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     linhas.push("");
     linhas.push(textoConsentimento);
 
-    window.open(wa(linhas.join("\n")), "_blank", "noopener,noreferrer");
+    const resumo = {
+      cliente: nome.trim(),
+      whatsapp: fones,
+      ocasiao,
+      itens,
+      valor: Math.round(total * 100) / 100,
+      origem: origem.current ?? origemDaSessao(),
+    };
+    const assinatura = JSON.stringify(resumo);
+    if (ultimoRegistro.current?.resumo !== assinatura) {
+      ultimoRegistro.current = { resumo: assinatura, id: crypto.randomUUID() };
+    }
+    const id = ultimoRegistro.current.id;
+    linhas.push("", `*Referência do pedido:* ${id}`);
+
+    // A janela é aberta no clique para permitir o encaminhamento depois da gravação.
+    const janela = window.open("", "_blank");
+    if (janela) janela.opener = null;
+    envioEmAndamento.current = true;
+    setRegistrando(true);
+    setRegistroFalhou(false);
+    setEnviado(false);
+    try {
+      const resposta = await fetch("/api/pedidos/ceia", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id, ...resumo }),
+        signal: AbortSignal.timeout(8000),
+      });
+      setRegistroFalhou(!resposta.ok);
+    } catch {
+      setRegistroFalhou(true);
+    } finally {
+      setRegistrando(false);
+      envioEmAndamento.current = false;
+    }
+
     setEnviado(true);
+    const destino = wa(linhas.join("\n"));
+    if (janela && !janela.closed) janela.location.replace(destino);
+    else window.location.assign(destino);
   };
 
   const destinoPedido = totalItens > 0 ? "#pedido" : "#ceia";
@@ -953,6 +1007,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                   <input
                     type="text"
                     autoComplete="name"
+                    maxLength={100}
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Como podemos te chamar?"
@@ -1115,12 +1170,17 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                   <button
                     type="button"
                     onClick={enviar}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 text-base font-extrabold text-wine-deep shadow-lg transition hover:brightness-95 sm:text-lg"
+                    disabled={registrando}
+                    className="mt-5 disabled:cursor-wait disabled:opacity-70 inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 text-base font-extrabold text-wine-deep shadow-lg transition hover:brightness-95 sm:text-lg"
                   >
                     <MessageCircle className="h-5 w-5" />
-                    Enviar pedido pelo WhatsApp
+                    {registrando ? "Preparando pedido…" : "Enviar pedido pelo WhatsApp"}
                   </button>
                   <p className="mt-3 text-center text-sm leading-relaxed text-cocoa/75">
+                    Ao continuar, a loja registra seu nome, WhatsApp, itens escolhidos
+                    e a origem do acesso para acompanhar o pedido.
+                  </p>
+                  <p className="mt-2 text-center text-sm leading-relaxed text-cocoa/75">
                     O WhatsApp abre com a mensagem pronta.{" "}
                     <strong>Toque em Enviar</strong> na conversa e aguarde a
                     confirmação da loja.
@@ -1131,8 +1191,9 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                       role="status"
                       className="mt-4 border-l-2 border-pine bg-pine/10 px-4 py-3 text-sm font-bold text-pine"
                     >
-                      Abrimos o WhatsApp com o seu resumo. Se a janela não abriu,
-                      toque de novo no botão acima.
+                      {registroFalhou
+                        ? "Não conseguimos guardar o resumo no site. Você pode enviar seu pedido pelo WhatsApp normalmente."
+                        : "Seu resumo foi registrado. Envie a mensagem no WhatsApp para a loja receber seu pedido."}
                     </p>
                   )}
                 </div>
