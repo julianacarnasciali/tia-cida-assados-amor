@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CardapioRouteImport } from './routes/cardapio'
+import { Route as LinksRouteImport } from './routes/links'
 import { Route as NatalRouteImport } from './routes/natal'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CardapioRoute = CardapioRouteImport.update({
   path: '/cardapio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LinksRoute = LinksRouteImport.update({
+  id: '/links',
+  path: '/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NatalRoute = NatalRouteImport.update({
   id: '/natal',
   path: '/natal',
@@ -32,30 +38,34 @@ const NatalRoute = NatalRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cardapio': typeof CardapioRoute
+  '/links': typeof LinksRoute
   '/natal': typeof NatalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cardapio': typeof CardapioRoute
+  '/links': typeof LinksRoute
   '/natal': typeof NatalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cardapio': typeof CardapioRoute
+  '/links': typeof LinksRoute
   '/natal': typeof NatalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cardapio' | '/natal'
+  fullPaths: '/' | '/cardapio' | '/links' | '/natal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cardapio' | '/natal'
-  id: '__root__' | '/' | '/cardapio' | '/natal'
+  to: '/' | '/cardapio' | '/links' | '/natal'
+  id: '__root__' | '/' | '/cardapio' | '/links' | '/natal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CardapioRoute: typeof CardapioRoute
+  LinksRoute: typeof LinksRoute
   NatalRoute: typeof NatalRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardapioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/links': {
+      id: '/links'
+      path: '/links'
+      fullPath: '/links'
+      preLoaderRoute: typeof LinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/natal': {
       id: '/natal'
       path: '/natal'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CardapioRoute: CardapioRoute,
+  LinksRoute: LinksRoute,
   NatalRoute: NatalRoute,
 }
 export const routeTree = rootRouteImport
