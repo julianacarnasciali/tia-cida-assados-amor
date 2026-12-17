@@ -1,9 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -117,6 +119,129 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <MetaPixel />
     </QueryClientProvider>
+  );
+}
+
+const pixelId = "1173824538475461";
+const pixelPreferenceKey = "tia-cida:marketing:v1";
+type PixelPreference = "allow" | "deny";
+type PixelQueue = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: (...args: unknown[]) => void;
+  loaded: boolean;
+  version: string;
+};
+type PixelWindow = Window & { fbq?: PixelQueue; _fbq?: PixelQueue };
+
+function abrirPixel() {
+  const w = window as PixelWindow;
+  if (w.fbq) return w.fbq;
+
+  const pixel = ((...args: unknown[]) => {
+    if (pixel.callMethod) pixel.callMethod(...args);
+    else pixel.queue.push(args);
+  }) as PixelQueue;
+  pixel.queue = [];
+  pixel.push = pixel;
+  pixel.loaded = true;
+  pixel.version = "2.0";
+  w.fbq = pixel;
+  w._fbq = pixel;
+
+  pixel("set", "autoConfig", false, pixelId);
+  pixel("init", pixelId);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.append(script);
+  return pixel;
+}
+
+function MetaPixel() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const [preference, setPreference] = useState<PixelPreference | null>(null);
+  const [showOptions, setShowOptions] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(pixelPreferenceKey);
+      if (saved === "allow" || saved === "deny") {
+        setPreference(saved);
+        return;
+      }
+    } catch {
+      // The choice can still apply for the current visit when storage is unavailable.
+    }
+    setShowOptions(true);
+  }, []);
+
+  useEffect(() => {
+    if (preference !== "allow") return;
+    const pixel = abrirPixel();
+    pixel("consent", "grant");
+    pixel("trackSingle", pixelId, "PageView");
+  }, [pathname, preference]);
+
+  useEffect(() => {
+    if (preference !== "allow") return;
+    const trackContact = () =>
+      (window as PixelWindow).fbq?.("trackSingle", pixelId, "Contact", {
+        content_name: "WhatsApp",
+      });
+    const trackLead = () =>
+      (window as PixelWindow).fbq?.("trackSingle", pixelId, "Lead", {
+        content_name: "Solicitação de ceia registrada",
+      });
+    const trackWhatsAppLink = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href);
+      if (url.hostname === "wa.me" || /(^|\.)whatsapp\.com$/.test(url.hostname)) trackContact();
+    };
+    document.addEventListener("click", trackWhatsAppLink, true);
+    window.addEventListener("tia-cida:whatsapp-aberto", trackContact);
+    window.addEventListener("tia-cida:pedido-registrado", trackLead);
+    return () => {
+      document.removeEventListener("click", trackWhatsAppLink, true);
+      window.removeEventListener("tia-cida:whatsapp-aberto", trackContact);
+      window.removeEventListener("tia-cida:pedido-registrado", trackLead);
+    };
+  }, [preference]);
+
+  function savePreference(choice: PixelPreference) {
+    if (choice === "deny") (window as PixelWindow).fbq?.("consent", "revoke");
+    try {
+      localStorage.setItem(pixelPreferenceKey, choice);
+    } catch {
+      // Keep the current visit's choice in memory.
+    }
+    setPreference(choice);
+    setShowOptions(false);
+  }
+
+  return (
+    <>
+      <div className="bg-ivory px-4 py-3 text-center text-xs text-cocoa max-lg:pb-24">
+        <button type="button" className="underline underline-offset-2" onClick={() => setShowOptions(true)}>
+          Preferências de privacidade
+        </button>
+      </div>
+      {showOptions && (
+        <aside aria-label="Preferências de privacidade" className="fixed inset-x-0 bottom-0 z-[90] border-t border-cocoa/20 bg-ivory px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-cocoa shadow-lg">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
+            <p className="max-w-xl text-sm">
+              Com sua autorização, usamos o Pixel da Meta para medir visitas e resultados dos anúncios. Você pode mudar sua escolha no rodapé.
+            </p>
+            <div className="flex flex-wrap gap-2 text-sm font-bold">
+              <button type="button" className="rounded-full border border-cocoa/35 px-4 py-2" onClick={() => savePreference("deny")}>Recusar</button>
+              <button type="button" className="rounded-full bg-wine-deep px-4 py-2 text-ivory" onClick={() => savePreference("allow")}>Aceitar</button>
+            </div>
+          </div>
+        </aside>
+      )}
+    </>
   );
 }
