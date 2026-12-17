@@ -438,6 +438,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
   const origem = useRef<OrigemPedido | null>(null);
   const ultimoRegistro = useRef<{ resumo: string; id: string } | null>(null);
   const envioEmAndamento = useRef(false);
+  const ultimoLeadRegistrado = useRef<string | null>(null);
 
   useEffect(() => {
     origem.current = origemDaSessao();
@@ -605,6 +606,10 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
         signal: AbortSignal.timeout(8000),
       });
       setRegistroFalhou(!resposta.ok);
+      if (resposta.ok && ultimoLeadRegistrado.current !== id) {
+        ultimoLeadRegistrado.current = id;
+        window.dispatchEvent(new Event("tia-cida:pedido-registrado"));
+      }
     } catch {
       setRegistroFalhou(true);
     } finally {
@@ -614,6 +619,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
 
     setEnviado(true);
     const destino = wa(linhas.join("\n"));
+    window.dispatchEvent(new Event("tia-cida:whatsapp-aberto"));
     if (janela && !janela.closed) janela.location.replace(destino);
     else window.location.assign(destino);
   };
