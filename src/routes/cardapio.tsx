@@ -60,7 +60,7 @@ const S = "Sobremesas" as const;
 const p = (id: string, nome: string, preco: number, categoria: Produto["categoria"], desc = "", img?: string): Produto => ({ id, nome, desc, preco, categoria, img });
 
 const PRODUTOS: Produto[] = [
-  p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Unidade aprox. 2,2 a 2,5 kg. Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset),
+  p("frango-assado-farofa", "Frango assado com farofa", 59.9, A, "Frango douradinho temperado com ervas, acompanha a farofa secreta da família.", frangoAsset),
   p("costela-boi", "Costela assada (boi)", 72.9, A, "Preço por kg.", costelaAsset.url),
   p("costela-suina", "Costela suína assada", 72.9, A, "Preço por kg.", costelaSuinaAsset.url),
   p("coxa-sobrecoxa", "Coxa com sobrecoxa assada", 12.9, A, "Unidade.", coxaAsset),
