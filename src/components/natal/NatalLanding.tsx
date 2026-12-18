@@ -122,7 +122,7 @@ const COMBOS: Combo[] = [
     img: frangoMesaAsset,
     alt: "Frango assado do Combo Econômico Família da Assados Tia Cida em Curitiba",
     itens: [
-      "1 frango assado recheado com farofa (aprox. 2,2 a 2,5 kg)",
+      "1 frango assado recheado com farofa",
       "2 arrozes grandes à escolha (branco ou à grega)",
       "1 maionese de batata grande",
       "2 batatas assadas grandes",
@@ -156,7 +156,7 @@ const COMBOS: Combo[] = [
     alt: "Acompanhamentos caseiros do Combo Ceia Completa da Assados Tia Cida em Curitiba",
     destaque: true,
     itens: [
-      "Frango assado recheado com farofa (aprox. 2,2 a 2,5 kg)",
+      "Frango assado recheado com farofa",
       "1 carne à escolha entre lombo suíno com abacaxi e bacon (880 g) ou lagarto ao molho madeira (800 g)",
       "3 porções grandes de arroz à escolha (à grega ou branco)",
       "2 porções grandes de maionese de batata",
@@ -213,8 +213,8 @@ const a = (
 ): Avulso => (img ? { id, nome, preco, grupo, img } : { id, nome, preco, grupo });
 
 const AVULSOS: Avulso[] = [
-  a("frango-sem-recheio", "Frango assado aprox. 2,2 a 2,5 kg — sem recheio", 68.9, AV, frangoSemRecheioFoto),
-  a("frango-recheado", "Frango assado aprox. 2,2 a 2,5 kg — recheado com farofa", 71.9, AV, frangoRecheadoFoto),
+  a("frango-sem-recheio", "Frango assado — sem recheio", 68.9, AV, frangoSemRecheioFoto),
+  a("frango-recheado", "Frango assado — recheado com farofa", 71.9, AV, frangoRecheadoFoto),
   a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 49.9, AV, lomboFoto),
   a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 94.9, AV, lomboFoto),
   a("lagarto-400", "Lagarto ao molho madeira — 400 g", 54.9, AV, lagartoFoto),
