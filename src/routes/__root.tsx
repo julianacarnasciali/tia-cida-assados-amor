@@ -125,7 +125,51 @@ function RootComponent() {
 }
 
 const pixelId = "1173824538475461";
-const pixelPreferenceKey = "tia-cida:marketing:v1";
+// A new consent choice is required because Google Ads is an additional provider.
+const pixelPreferenceKey = "tia-cida:marketing:v2";
+const googleAdsId = "AW-18642258297";
+const googleOrderConversion = "AW-18642258297/fwfJCPHVwdAdEPmSqblF";
+type GoogleConsent = "granted" | "denied";
+type GoogleAdsWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+function googleConsent(adStorage: GoogleConsent) {
+  return {
+    ad_storage: adStorage,
+    analytics_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  };
+}
+
+function abrirGoogleAds() {
+  const w = window as GoogleAdsWindow;
+  if (w.gtag) {
+    w.gtag("consent", "update", googleConsent("granted"));
+    return w.gtag;
+  }
+
+  w.dataLayer = w.dataLayer || [];
+  // Google requires its queue to hold arguments objects.
+  w.gtag = function () {
+    w.dataLayer?.push(arguments);
+  };
+  w.gtag("consent", "default", googleConsent("denied"));
+  w.gtag("consent", "update", googleConsent("granted"));
+  w.gtag("js", new Date());
+  w.gtag("config", googleAdsId, {
+    allow_ad_personalization_signals: false,
+    allow_google_signals: false,
+  });
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + googleAdsId;
+  document.head.append(script);
+  return w.gtag;
+}
 type PixelPreference = "allow" | "deny";
 type PixelQueue = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -181,6 +225,7 @@ function MetaPixel() {
   useEffect(() => {
     if (preference !== "allow") return;
     const pixel = abrirPixel();
+    if (pathname === "/" || pathname === "/natal") abrirGoogleAds();
     pixel("consent", "grant");
     pixel("trackSingle", pixelId, "PageView");
   }, [pathname, preference]);
@@ -191,10 +236,18 @@ function MetaPixel() {
       (window as PixelWindow).fbq?.("trackSingle", pixelId, "Contact", {
         content_name: "WhatsApp",
       });
-    const trackLead = () =>
+    const trackLead = () => {
       (window as PixelWindow).fbq?.("trackSingle", pixelId, "Lead", {
         content_name: "Solicitação de ceia registrada",
       });
+      // Only the successful order-registration event is measured; no order
+      // contents, customer identifiers, or payment amounts are sent.
+      if (window.location.pathname === "/" || window.location.pathname === "/natal") {
+        (window as GoogleAdsWindow).gtag?.("event", "conversion", {
+          send_to: googleOrderConversion,
+        });
+      }
+    };
     const trackWhatsAppLink = (event: MouseEvent) => {
       const link = event.target instanceof Element && event.target.closest("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
@@ -212,7 +265,10 @@ function MetaPixel() {
   }, [preference]);
 
   function savePreference(choice: PixelPreference) {
-    if (choice === "deny") (window as PixelWindow).fbq?.("consent", "revoke");
+    if (choice === "deny") {
+      (window as PixelWindow).fbq?.("consent", "revoke");
+      (window as GoogleAdsWindow).gtag?.("consent", "update", googleConsent("denied"));
+    }
     try {
       localStorage.setItem(pixelPreferenceKey, choice);
     } catch {
@@ -233,7 +289,7 @@ function MetaPixel() {
         <aside aria-label="Preferências de privacidade" className="fixed inset-x-0 bottom-0 z-[90] border-t border-cocoa/20 bg-ivory px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-cocoa shadow-lg">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
             <p className="max-w-xl text-sm">
-              Com sua autorização, usamos o Pixel da Meta para medir visitas e resultados dos anúncios. Você pode mudar sua escolha no rodapé.
+              Com sua autorização, usamos o Pixel da Meta e a tag do Google Ads para medir visitas e resultados dos anúncios. Você pode mudar sua escolha no rodapé.
             </p>
             <div className="flex flex-wrap gap-2 text-sm font-bold">
               <button type="button" className="rounded-full border border-cocoa/35 px-4 py-2" onClick={() => savePreference("deny")}>Recusar</button>
