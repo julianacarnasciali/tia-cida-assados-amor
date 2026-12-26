@@ -32,7 +32,7 @@ import pudimGrandeAsset from "@/assets/pudim-leite-condensado.jpg";
 import frangoSemRecheioFoto from "@/assets/frango-assado-sem-recheio.jpg";
 import frangoRecheadoFoto from "@/assets/frango-assado-recheado-farofa.jpg";
 import lomboFoto from "@/assets/lombo-suino-abacaxi-bacon.jpg";
-import lagartoFoto from "@/assets/lagarto-molho-madeira.jpg";
+import lentilhaFoto from "@/assets/lentilha-prosperidade.jpg";
 import mousseFoto from "@/assets/mousse-maracuja.jpg";
 import paveFoto from "@/assets/pave-chocolate.jpg";
 
@@ -40,6 +40,7 @@ const WHATSAPP_NUMBER = "5541991118230";
 const TELEFONE = "(41) 99111-8230";
 const PRAZO_ANO_NOVO = "29/12/2026";
 const RETIRADA_ANO_NOVO = "31/12/2026";
+const HORARIO_RETIRADA = "15h30 às 18h30";
 const ENDERECO = "Rua Roberto Koch, 418, Lindóia, Curitiba/PR";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rua+Roberto+Koch+418+Lindoia+Curitiba+PR";
@@ -154,7 +155,7 @@ const COMBOS: Combo[] = [
     destaque: true,
     itens: [
       "Frango assado recheado com farofa",
-      "1 carne à escolha entre lombo suíno com abacaxi e bacon (880 g) ou lagarto ao molho madeira (800 g, + R$ 11,00)",
+      "1 lombo suíno com abacaxi e bacon (880 g)",
       "3 porções grandes de arroz à escolha (à grega ou branco)",
       "2 porções grandes de maionese de batata",
       "2 porções de batata assada",
@@ -164,10 +165,9 @@ const COMBOS: Combo[] = [
     opcoes: [
       {
         id: "carne",
-        label: "Carne à escolha",
+        label: "Carne",
         options: [
           { label: "Lombo suíno com abacaxi e bacon (880 g)" },
-          { label: "Lagarto ao molho madeira (800 g)", extra: 11 },
         ],
       },
       {
@@ -214,9 +214,9 @@ const AVULSOS: Avulso[] = [
   a("frango-recheado", "Frango assado — recheado com farofa", 87.89, AV, frangoRecheadoFoto),
   a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 65.89, AV, lomboFoto),
   a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 120.89, AV, lomboFoto),
-  a("lagarto-400", "Lagarto ao molho madeira — 400 g", 71.39, AV, lagartoFoto),
-  a("lagarto-800", "Lagarto ao molho madeira — 800 g", 131.89, AV, lagartoFoto),
 
+  a("lentilha-400", "Lentilha da Prosperidade com costelinha defumada e paio — 400 g", 34.90, AC, lentilhaFoto),
+  a("lentilha-800", "Lentilha da Prosperidade com costelinha defumada e paio — 800 g", 64.90, AC, lentilhaFoto),
   a("arroz-branco-ind", "Arroz branco individual 150 g", 8.69, AC, arrozBrancoFoto),
   a("arroz-branco-grande", "Arroz branco grande 350 g", 14.19, AC, arrozBrancoFoto),
   a("arroz-grega-ind", "Arroz à grega individual 160 g", 10.89, AC, arrozGregaFoto),
@@ -241,7 +241,7 @@ const GRUPOS: Grupo[] = [AV, AC, SO];
 const FATOS = [
   "Feito por encomenda",
   "Produção artesanal limitada",
-  "Retirada na loja: 31/12",
+  "Retirada na loja: 31/12, das 15h30 às 18h30",
 ];
 
 const PASSOS = [
@@ -258,7 +258,7 @@ const PASSOS = [
   {
     titulo: "Pague o sinal de 50% e retire",
     texto:
-      "Sinal de 50% via Pix ou cartão, depois da confirmação. Retirada na loja em 31/12/2026, com horário confirmado pela loja.",
+      "Sinal de 50% via Pix ou cartão, depois da confirmação. Retirada na loja em 31/12/2026, das 15h30 às 18h30.",
   },
 ];
 
@@ -273,7 +273,7 @@ const FAQ = [
   },
   {
     p: "Como é a retirada?",
-    r: `A retirada é em ${RETIRADA_ANO_NOVO}, na ${ENDERECO}, com horário confirmado pelo WhatsApp. Não há entrega nesta campanha.`,
+    r: `A retirada é em ${RETIRADA_ANO_NOVO}, na ${ENDERECO}, das ${HORARIO_RETIRADA}. Não há entrega nesta campanha.`,
   },
   {
     p: "Enviar o formulário já garante o meu pedido?",
@@ -557,7 +557,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
 
     linhas.push(`*Total estimado:* ${brl(total)}`);
     linhas.push("");
-    linhas.push(`*Retirada:* ${RETIRADA_ANO_NOVO} (horário a confirmar com a loja)`);
+    linhas.push(`*Retirada:* ${RETIRADA_ANO_NOVO} — das ${HORARIO_RETIRADA}`);
     linhas.push(`*Endereço:* ${ENDERECO}`);
     linhas.push("");
     linhas.push(textoConsentimento);
@@ -619,7 +619,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     >
       {/* 1. Faixa de capacidade */}
       <p className="bg-wine-deep px-4 py-2.5 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.16em] text-wine-foreground sm:text-xs">
-        Encomendas de Ano Novo até 29/12 · Retirada em 31/12 — ou até atingirmos o limite artesanal
+        Encomendas de Ano Novo até 29/12 · Retirada em 31/12, das 15h30 às 18h30 — ou até atingirmos o limite artesanal
       </p>
 
       {/* 2. Cabeçalho */}
@@ -673,13 +673,12 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               Réveillon 2027 · Curitiba
             </p>
             <h1 className="mt-6 font-natal text-[2.7rem] font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.1rem]">
-              Sua ceia de Ano Novo,{" "}
-              <em className="text-wine">sem horas na cozinha.</em>
+              Comece 2027 com{" "}
+              <em className="text-wine">sabor, sorte e prosperidade!</em>
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-cocoa/80">
               Encomende sua ceia de Ano Novo em Curitiba até 29/12. A gente
-              prepara frango assado, acompanhamentos e sobremesas com receita
-              de família. Você retira na loja, no Lindóia.
+              prepara frango assado, a especial Lentilha da Prosperidade com costelinha defumada e paio, acompanhamentos e sobremesas caseiras. Retire no Lindóia em 31/12, das 15h30 às 18h30.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#ceia" className={btnPrimario}>
@@ -784,8 +783,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                     </p>
                   )}
                   <img
-                    src={c.id === "ceia" ? (comboOp.ceia?.carne === 1 ? lagartoFoto : lomboFoto) : c.img}
-                    alt={c.id === "ceia" ? (comboOp.ceia?.carne === 1 ? "Lagarto ao molho madeira da Assados Tia Cida" : "Lombo suíno com abacaxi e bacon da Assados Tia Cida") : c.alt}
+                    src={c.id === "ceia" ? lomboFoto : c.img}
+                    alt={c.id === "ceia" ? "Lombo suíno com abacaxi e bacon da Assados Tia Cida" : c.alt}
                     loading="lazy"
                     width={1200}
                     height={900}
@@ -811,7 +810,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                     </ul>
 
                     <div className="mt-5 space-y-4">
-                      {c.opcoes.map((op) => (
+                      {c.opcoes.filter((op) => op.options.length > 1).map((op) => (
                         <label key={op.id} className="block">
                           <span className={rotulo}>{op.label}</span>
                           <select
@@ -909,6 +908,9 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                             <p className="text-[15px] font-semibold leading-snug">
                               {av.nome}
                             </p>
+                            {av.id.startsWith("lentilha-") && (
+                              <p className="text-xs text-cocoa/60">Foto ilustrativa</p>
+                            )}
                             <p className="mt-0.5 text-lg font-extrabold tabular-nums text-terracotta-deep">
                               {brl(av.preco)}
                             </p>
@@ -951,10 +953,10 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 <legend className={rotulo}>Sua encomenda</legend>
                 <div className="mt-2 border border-wine bg-wine px-4 py-3 text-wine-foreground">
                   <span className="block font-natal text-xl font-medium">Ano Novo</span>
-                  <span className="block text-xs font-semibold opacity-85">Retirada em 31/12</span>
+                  <span className="block text-xs font-semibold opacity-85">Retirada em 31/12 · 15h30–18h30</span>
                 </div>
                 <p data-testid="regra-ocasiao" className="mt-3 border-l-2 border-gold pl-3 text-sm leading-relaxed text-cocoa/80">
-                  Encomendas até {PRAZO_ANO_NOVO} ou até o limite artesanal. Retirada na loja em {RETIRADA_ANO_NOVO}; a loja confirma o horário no WhatsApp.
+                  Encomendas até {PRAZO_ANO_NOVO} ou até o limite artesanal. Retirada na loja em {RETIRADA_ANO_NOVO}, das {HORARIO_RETIRADA}.
                 </p>
               </fieldset>
 
@@ -1242,7 +1244,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                   <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
                     <dt className={rotulo}>Retirada</dt>
                     <dd>
-                      Em <strong>{RETIRADA_ANO_NOVO}</strong>, na loja, com horário a confirmar pelo WhatsApp. Não há entrega.
+                      Em <strong>{RETIRADA_ANO_NOVO}</strong>, na loja, das <strong>{HORARIO_RETIRADA}</strong>. Não há entrega.
                     </dd>
                   </div>
                   <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
@@ -1293,8 +1295,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                     Retirada
                   </dt>
                   <dd className="mt-1">
-                    Em <strong>{RETIRADA_ANO_NOVO}</strong>, na loja. O horário é
-                    confirmado pela loja no WhatsApp.
+                    Em <strong>{RETIRADA_ANO_NOVO}</strong>, na loja, das <strong>{HORARIO_RETIRADA}</strong>.
                   </dd>
                 </div>
               </dl>
@@ -1356,7 +1357,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               Monte seu pedido pelo WhatsApp
             </a>
             <p className="mt-5 text-sm font-semibold text-wine-foreground/85">
-              Encomendas até 29/12 · Retirada em 31/12 · ou até o limite artesanal
+              Encomendas até 29/12 · Retirada em 31/12, das 15h30 às 18h30 · ou até o limite artesanal
             </p>
           </div>
         </section>

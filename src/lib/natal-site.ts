@@ -12,9 +12,9 @@ export const CEIA_CANONICAL = `${SITE_PRINCIPAL}/`;
 
 const TITULO = "Ceias de Ano Novo 2027 em Curitiba | Assados Tia Cida";
 const DESCRICAO =
-  "Encomende sua ceia de Ano Novo com frango assado, acompanhamentos e sobremesas até 29/12. Retirada no Lindóia, em Curitiba, em 31/12.";
+  "Ceia de Ano Novo com frango assado e Lentilha da Prosperidade com paio e costelinha. Encomendas até 29/12. Retirada em 31/12, das 15h30 às 18h30, Curitiba.";
 const DESCRICAO_SOCIAL =
-  "Sua ceia de Réveillon sem horas na cozinha. Monte seu pedido de Ano Novo e retire em 31/12 no Lindóia.";
+  "Comece 2027 com sabor, sorte e prosperidade! Encomende sua ceia com lentilha especial e retire em 31/12 no Lindóia, das 15h30 às 18h30.";
 
 /** Metadados da campanha; `url` é o endereço público da página que os exibe. */
 export function natalHead(url: string) {
@@ -115,12 +115,30 @@ export function natalHead(url: string) {
                   "@type": "MenuItem",
                   name: "Combo Ceia Completa",
                   description:
-                    "Serve em média 8: frango assado recheado com farofa, 1 carne à escolha, 3 porções grandes de arroz, 2 porções grandes de maionese de batata, 2 porções de batata assada, 4 farofinhas e 2 sobremesas grandes.",
+                    "Serve em média 8: frango assado recheado com farofa, 1 lombo suíno com abacaxi e bacon (880 g), 3 porções grandes de arroz, 2 porções grandes de maionese de batata, 2 porções de batata assada, 4 farofinhas e 2 sobremesas grandes.",
                   offers: {
                     "@type": "Offer",
                     price: "429.90",
                     priceCurrency: "BRL",
                   },
+                },
+              ],
+            },
+            {
+              "@type": "MenuSection",
+              name: "Acompanhamentos",
+              hasMenuItem: [
+                {
+                  "@type": "MenuItem",
+                  name: "Lentilha da Prosperidade — 400 g",
+                  description: "Lentilha com costelinha defumada e paio.",
+                  offers: { "@type": "Offer", price: "34.90", priceCurrency: "BRL" },
+                },
+                {
+                  "@type": "MenuItem",
+                  name: "Lentilha da Prosperidade — 800 g",
+                  description: "Lentilha com costelinha defumada e paio.",
+                  offers: { "@type": "Offer", price: "64.90", priceCurrency: "BRL" },
                 },
               ],
             },
