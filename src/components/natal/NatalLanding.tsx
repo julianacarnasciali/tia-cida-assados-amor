@@ -20,7 +20,6 @@ import { SITE_PRINCIPAL } from "@/lib/natal-site";
 import logoPrincipal from "@/assets/logo-principal.jpg";
 import mesaAsset from "@/assets/acompanhamentos-caseiros.jpg";
 import arrozBrancoFoto from "@/assets/ceia-arroz-branco.jpg";
-import arrozGregaFoto from "@/assets/ceia-arroz-grega.jpg";
 import maioneseTradicionalFoto from "@/assets/ceia-maionese-tradicional.jpg";
 import maioneseColoridaFoto from "@/assets/ceia-maionese-colorida.jpg";
 import batatinhasFoto from "@/assets/ceia-batatinhas.jpg";
@@ -90,7 +89,7 @@ const COMBOS: Combo[] = [
     alt: "Coxa com sobrecoxa assada do Combo Individual da Assados Tia Cida em Curitiba",
     itens: [
       "1 coxa com sobrecoxa assada",
-      "1 arroz individual à escolha (branco ou à grega)",
+      "1 arroz branco individual",
       "1 maionese de batata 250 g",
       "1 farofinha 100 g",
       "1 sobremesa individual (mousse de maracujá ou pudim; pavê de chocolate acrescenta R$ 5,50)",
@@ -99,7 +98,7 @@ const COMBOS: Combo[] = [
       {
         id: "arroz",
         label: "Arroz individual",
-        options: [{ label: "Branco" }, { label: "À grega" }],
+        options: [{ label: "Branco" }],
       },
       {
         id: "sobremesa",
@@ -121,7 +120,7 @@ const COMBOS: Combo[] = [
     alt: "Frango assado do Combo Econômico Família da Assados Tia Cida em Curitiba",
     itens: [
       "1 frango assado recheado com farofa",
-      "2 arrozes grandes à escolha (branco ou à grega)",
+      "2 porções grandes de arroz branco",
       "1 maionese de batata grande",
       "2 batatas assadas grandes",
       "4 farofinhas",
@@ -131,7 +130,7 @@ const COMBOS: Combo[] = [
       {
         id: "arroz",
         label: "Arroz grande (2 porções)",
-        options: [{ label: "Branco" }, { label: "À grega" }],
+        options: [{ label: "Branco" }],
       },
       {
         id: "sobremesa1",
@@ -156,7 +155,7 @@ const COMBOS: Combo[] = [
     itens: [
       "Frango assado recheado com farofa",
       "1 lombo suíno com abacaxi e bacon (880 g)",
-      "3 porções grandes de arroz à escolha (à grega ou branco)",
+      "3 porções grandes de arroz branco",
       "2 porções grandes de maionese de batata",
       "2 porções de batata assada",
       "4 farofinhas",
@@ -173,7 +172,7 @@ const COMBOS: Combo[] = [
       {
         id: "arroz",
         label: "Arroz grande (3 porções)",
-        options: [{ label: "À grega" }, { label: "Branco" }],
+        options: [{ label: "Branco" }],
       },
       {
         id: "sobremesa1",
@@ -219,8 +218,6 @@ const AVULSOS: Avulso[] = [
   a("lentilha-800", "Lentilha da Prosperidade com costelinha defumada e paio — 800 g", 74.90, AC, lentilhaFoto),
   a("arroz-branco-ind", "Arroz branco individual 150 g", 8.69, AC, arrozBrancoFoto),
   a("arroz-branco-grande", "Arroz branco grande 350 g", 14.19, AC, arrozBrancoFoto),
-  a("arroz-grega-ind", "Arroz à grega individual 160 g", 10.89, AC, arrozGregaFoto),
-  a("arroz-grega-grande", "Arroz à grega grande 370 g", 18.59, AC, arrozGregaFoto),
   a("maionese-trad-250", "Maionese de batata tradicional 250 g", 13.09, AC, maioneseTradicionalFoto),
   a("maionese-trad-500", "Maionese de batata tradicional 500 g", 22.99, AC, maioneseTradicionalFoto),
   a("maionese-colorida-250", "Maionese de batata colorida 250 g", 14.19, AC, maioneseColoridaFoto),
