@@ -707,10 +707,10 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 className="absolute -right-3 -top-3 hidden h-full w-full border border-gold lg:block"
               />
               <img
-                src={mesaAsset}
-                alt="Arroz, maionese, batatas e farofa caseiros da Assados Tia Cida"
-                width={1248}
-                height={832}
+                src={lentilhaFoto}
+                alt="Lentilha da Prosperidade com costelinha defumada e paio — imagem ilustrativa"
+                width={760}
+                height={570}
                 fetchPriority="high"
                 className="relative aspect-[4/3] w-full object-cover shadow-2xl shadow-cocoa/25 lg:aspect-[5/4]"
               />
@@ -723,7 +723,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               />
             </div>
             <figcaption className="mt-4 pl-36 text-right font-natal text-sm italic text-cocoa/65 sm:pl-48 lg:pl-56">
-              Frango douradinho e acompanhamentos, da cozinha da Tia Cida.
+              Lentilha da Prosperidade com costelinha defumada e paio. Imagem ilustrativa.
             </figcaption>
           </figure>
         </section>
