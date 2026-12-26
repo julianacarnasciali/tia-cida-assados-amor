@@ -38,8 +38,6 @@ import paveFoto from "@/assets/pave-chocolate.jpg";
 
 const WHATSAPP_NUMBER = "5541991118230";
 const TELEFONE = "(41) 99111-8230";
-const PRAZO_ENCOMENDA = "22/12/2026";
-const RETIRADA = "24/12/2026, das 14h às 18h";
 const PRAZO_ANO_NOVO = "29/12/2026";
 const RETIRADA_ANO_NOVO = "31/12/2026";
 const ENDERECO = "Rua Roberto Koch, 418, Lindóia, Curitiba/PR";
@@ -52,7 +50,7 @@ const INSTAGRAM_URL = "https://instagram.com/assadostiacida";
 const wa = (texto: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
 const WHATSAPP_CEIA = wa(
-  "Olá! Quero montar minha ceia de fim de ano da Assados Tia Cida.",
+  "Olá! Quero montar minha ceia de Ano Novo da Assados Tia Cida.",
 );
 const WHATSAPP_ANO_NOVO = wa(
   "Olá! Quero consultar a Ceia de Ano Novo da Assados Tia Cida.",
@@ -61,7 +59,6 @@ const WHATSAPP_ANO_NOVO = wa(
 const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-type Ocasiao = "natal" | "ano-novo";
 type Opcao = { label: string; extra?: number };
 type ComboOpcao = { id: string; label: string; options: Opcao[] };
 type Combo = {
@@ -79,14 +76,14 @@ type Combo = {
 const SOBREMESAS_GRANDES: Opcao[] = [
   { label: "Mousse de maracujá" },
   { label: "Pudim" },
-  { label: "Pavê de chocolate" },
+  { label: "Pavê de chocolate", extra: 11 },
 ];
 
 const COMBOS: Combo[] = [
   {
     id: "individual",
     nome: "Combo Individual",
-    preco: 46.9,
+    preco: 59.9,
     serve: "1 pessoa",
     img: coxaAsset,
     alt: "Coxa com sobrecoxa assada do Combo Individual da Assados Tia Cida em Curitiba",
@@ -95,7 +92,7 @@ const COMBOS: Combo[] = [
       "1 arroz individual à escolha (branco ou à grega)",
       "1 maionese de batata 250 g",
       "1 farofinha 100 g",
-      "1 sobremesa individual (mousse de maracujá ou pudim; pavê de chocolate acrescenta R$ 3,00)",
+      "1 sobremesa individual (mousse de maracujá ou pudim; pavê de chocolate acrescenta R$ 5,50)",
     ],
     opcoes: [
       {
@@ -109,7 +106,7 @@ const COMBOS: Combo[] = [
         options: [
           { label: "Mousse de maracujá" },
           { label: "Pudim" },
-          { label: "Pavê de chocolate", extra: 3 },
+          { label: "Pavê de chocolate", extra: 5.5 },
         ],
       },
     ],
@@ -117,7 +114,7 @@ const COMBOS: Combo[] = [
   {
     id: "familia",
     nome: "Combo Econômico Família",
-    preco: 199.9,
+    preco: 264.9,
     serve: "serve 4 a 6",
     img: frangoMesaAsset,
     alt: "Frango assado do Combo Econômico Família da Assados Tia Cida em Curitiba",
@@ -127,7 +124,7 @@ const COMBOS: Combo[] = [
       "1 maionese de batata grande",
       "2 batatas assadas grandes",
       "4 farofinhas",
-      "2 sobremesas grandes à escolha (mousse de maracujá, pudim ou pavê de chocolate)",
+      "2 sobremesas grandes à escolha (mousse de maracujá, pudim ou pavê de chocolate + R$ 11,00 cada)",
     ],
     opcoes: [
       {
@@ -150,19 +147,19 @@ const COMBOS: Combo[] = [
   {
     id: "ceia",
     nome: "Combo Ceia Completa",
-    preco: 349.9,
+    preco: 429.9,
     serve: "serve em média 8",
     img: mesaAsset,
     alt: "Acompanhamentos caseiros do Combo Ceia Completa da Assados Tia Cida em Curitiba",
     destaque: true,
     itens: [
       "Frango assado recheado com farofa",
-      "1 carne à escolha entre lombo suíno com abacaxi e bacon (880 g) ou lagarto ao molho madeira (800 g)",
+      "1 carne à escolha entre lombo suíno com abacaxi e bacon (880 g) ou lagarto ao molho madeira (800 g, + R$ 11,00)",
       "3 porções grandes de arroz à escolha (à grega ou branco)",
       "2 porções grandes de maionese de batata",
       "2 porções de batata assada",
       "4 farofinhas",
-      "2 sobremesas grandes à escolha (mousse de maracujá, pudim ou pavê de chocolate)",
+      "2 sobremesas grandes à escolha (mousse de maracujá, pudim ou pavê de chocolate + R$ 11,00 cada)",
     ],
     opcoes: [
       {
@@ -170,7 +167,7 @@ const COMBOS: Combo[] = [
         label: "Carne à escolha",
         options: [
           { label: "Lombo suíno com abacaxi e bacon (880 g)" },
-          { label: "Lagarto ao molho madeira (800 g)" },
+          { label: "Lagarto ao molho madeira (800 g)", extra: 11 },
         ],
       },
       {
@@ -213,30 +210,30 @@ const a = (
 ): Avulso => (img ? { id, nome, preco, grupo, img } : { id, nome, preco, grupo });
 
 const AVULSOS: Avulso[] = [
-  a("frango-sem-recheio", "Frango assado — sem recheio", 68.9, AV, frangoSemRecheioFoto),
-  a("frango-recheado", "Frango assado — recheado com farofa", 71.9, AV, frangoRecheadoFoto),
-  a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 49.9, AV, lomboFoto),
-  a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 94.9, AV, lomboFoto),
-  a("lagarto-400", "Lagarto ao molho madeira — 400 g", 54.9, AV, lagartoFoto),
-  a("lagarto-800", "Lagarto ao molho madeira — 800 g", 104.9, AV, lagartoFoto),
+  a("frango-sem-recheio", "Frango assado — sem recheio", 82.39, AV, frangoSemRecheioFoto),
+  a("frango-recheado", "Frango assado — recheado com farofa", 87.89, AV, frangoRecheadoFoto),
+  a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 65.89, AV, lomboFoto),
+  a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 120.89, AV, lomboFoto),
+  a("lagarto-400", "Lagarto ao molho madeira — 400 g", 71.39, AV, lagartoFoto),
+  a("lagarto-800", "Lagarto ao molho madeira — 800 g", 131.89, AV, lagartoFoto),
 
-  a("arroz-branco-ind", "Arroz branco individual 150 g", 6.9, AC, arrozBrancoFoto),
-  a("arroz-branco-grande", "Arroz branco grande 350 g", 11.9, AC, arrozBrancoFoto),
-  a("arroz-grega-ind", "Arroz à grega individual 160 g", 7.9, AC, arrozGregaFoto),
-  a("arroz-grega-grande", "Arroz à grega grande 370 g", 13.9, AC, arrozGregaFoto),
-  a("maionese-trad-250", "Maionese de batata tradicional 250 g", 9.9, AC, maioneseTradicionalFoto),
-  a("maionese-trad-500", "Maionese de batata tradicional 500 g", 17.9, AC, maioneseTradicionalFoto),
-  a("maionese-colorida-250", "Maionese de batata colorida 250 g", 9.9, AC, maioneseColoridaFoto),
-  a("maionese-colorida-500", "Maionese de batata colorida 500 g", 17.9, AC, maioneseColoridaFoto),
-  a("batatinha", "Batatinha assada aprox. 500 g", 9.9, AC, batatinhasFoto),
-  a("farofinha", "Farofinha 100 g", 6.5, AC, farofinhaFoto),
+  a("arroz-branco-ind", "Arroz branco individual 150 g", 8.69, AC, arrozBrancoFoto),
+  a("arroz-branco-grande", "Arroz branco grande 350 g", 14.19, AC, arrozBrancoFoto),
+  a("arroz-grega-ind", "Arroz à grega individual 160 g", 10.89, AC, arrozGregaFoto),
+  a("arroz-grega-grande", "Arroz à grega grande 370 g", 18.59, AC, arrozGregaFoto),
+  a("maionese-trad-250", "Maionese de batata tradicional 250 g", 13.09, AC, maioneseTradicionalFoto),
+  a("maionese-trad-500", "Maionese de batata tradicional 500 g", 22.99, AC, maioneseTradicionalFoto),
+  a("maionese-colorida-250", "Maionese de batata colorida 250 g", 14.19, AC, maioneseColoridaFoto),
+  a("maionese-colorida-500", "Maionese de batata colorida 500 g", 25.19, AC, maioneseColoridaFoto),
+  a("batatinha", "Batatinha assada aprox. 500 g", 13.09, AC, batatinhasFoto),
+  a("farofinha", "Farofinha 100 g", 8.69, AC, farofinhaFoto),
 
-  a("pudim-ind", "Pudim individual aprox. 120 g", 10, SO, pudimGrandeAsset),
-  a("pudim-grande", "Pudim grande 600 g", 40, SO, pudimGrandeAsset),
-  a("mousse-ind", "Mousse de maracujá individual aprox. 120 g", 12, SO, mousseFoto),
-  a("mousse-grande", "Mousse de maracujá grande 500 g", 45, SO, mousseFoto),
-  a("pave-ind", "Pavê de chocolate individual aprox. 150 g", 15, SO, paveFoto),
-  a("pave-grande", "Pavê de chocolate grande 700 g", 55, SO, paveFoto),
+  a("pudim-ind", "Pudim individual aprox. 120 g", 14.19, SO, pudimGrandeAsset),
+  a("pudim-grande", "Pudim grande 600 g", 49.5, SO, pudimGrandeAsset),
+  a("mousse-ind", "Mousse de maracujá individual aprox. 120 g", 16.39, SO, mousseFoto),
+  a("mousse-grande", "Mousse de maracujá grande 500 g", 54.89, SO, mousseFoto),
+  a("pave-ind", "Pavê de chocolate individual aprox. 150 g", 19.69, SO, paveFoto),
+  a("pave-grande", "Pavê de chocolate grande 700 g", 71.39, SO, paveFoto),
 ];
 
 const GRUPOS: Grupo[] = [AV, AC, SO];
@@ -244,14 +241,14 @@ const GRUPOS: Grupo[] = [AV, AC, SO];
 const FATOS = [
   "Feito por encomenda",
   "Produção artesanal limitada",
-  "Retirada na loja: 24/12 e 31/12",
+  "Retirada na loja: 31/12",
 ];
 
 const PASSOS = [
   {
     titulo: "Monte o pedido",
     texto:
-      "Escolha os combos e os itens avulsos aqui na página, diga se é para o Natal ou o Ano Novo e envie o resumo pelo WhatsApp.",
+      "Escolha os combos e os itens avulsos para o Ano Novo aqui na página e envie o resumo pelo WhatsApp.",
   },
   {
     titulo: "Aguarde a confirmação da loja",
@@ -261,14 +258,14 @@ const PASSOS = [
   {
     titulo: "Pague o sinal de 50% e retire",
     texto:
-      "Sinal de 50% via Pix ou cartão, depois da confirmação. Retirada na loja: no Natal, em 24/12/2026, das 14h às 18h; no Ano Novo, em 31/12/2026, com horário confirmado pela loja.",
+      "Sinal de 50% via Pix ou cartão, depois da confirmação. Retirada na loja em 31/12/2026, com horário confirmado pela loja.",
   },
 ];
 
 const FAQ = [
   {
     p: "Até quando posso encomendar?",
-    r: `Para o Natal, até ${PRAZO_ENCOMENDA} ou até atingirmos o limite artesanal da cozinha — o que acontecer primeiro. Para o Ano Novo, até ${PRAZO_ANO_NOVO} ou até o mesmo limite.`,
+    r: `Até ${PRAZO_ANO_NOVO} ou até atingirmos o limite artesanal da cozinha — o que acontecer primeiro.`,
   },
   {
     p: "Como funciona o pagamento?",
@@ -276,15 +273,15 @@ const FAQ = [
   },
   {
     p: "Como é a retirada?",
-    r: `No Natal, apenas na loja, em ${RETIRADA}, na ${ENDERECO}. No Ano Novo, a retirada é em ${RETIRADA_ANO_NOVO}, e a loja confirma o horário pelo WhatsApp. Não há entrega nesta campanha.`,
+    r: `A retirada é em ${RETIRADA_ANO_NOVO}, na ${ENDERECO}, com horário confirmado pelo WhatsApp. Não há entrega nesta campanha.`,
   },
   {
     p: "Enviar o formulário já garante o meu pedido?",
     r: "Não. O formulário monta o resumo e abre o WhatsApp da loja para você enviar. O pedido só é confirmado depois que a loja valida a disponibilidade e recebe o sinal de 50%.",
   },
   {
-    p: "O cardápio do Ano Novo é o mesmo?",
-    r: "Sim, os combos e itens avulsos são os mesmos. Escolha “Ano Novo” no formulário: encomendas até 29/12/2026, retirada em 31/12/2026 e horário confirmado pela loja no WhatsApp.",
+    p: "Posso montar minha própria ceia?",
+    r: "Sim! Escolha os combos ou combine os itens avulsos do cardápio de Ano Novo. O preço dos adicionais aparece no resumo do pedido.",
   },
 ];
 
@@ -421,7 +418,7 @@ function FotoDoPrato({ nome, imagem }: { nome: string; imagem: string }) {
  * da campanha, onde os links para o site de domingo saem para o domínio principal.
  */
 export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
-  const [ocasiao, setOcasiao] = useState<Ocasiao>("natal");
+  const ocasiao = "ano-novo" as const;
   const [comboQtd, setComboQtd] = useState<Record<string, number>>({});
   const [comboOp, setComboOp] = useState<
     Record<string, Record<string, number>>
@@ -444,7 +441,6 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     origem.current = origemDaSessao();
   }, []);
 
-  const natal = ocasiao === "natal";
 
   const incCombo = (id: string) =>
     setComboQtd((q) => ({ ...q, [id]: (q[id] ?? 0) + 1 }));
@@ -520,13 +516,9 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     }
 
     const linhas: string[] = [];
-    linhas.push(
-      natal
-        ? "*Ceia de Natal 2026 — Assados Tia Cida*"
-        : "*Ceia de Ano Novo — Assados Tia Cida*",
-    );
+    linhas.push("*Ceia de Ano Novo — Assados Tia Cida*");
     linhas.push("");
-    linhas.push(`*Ocasião:* ${natal ? "Natal" : "Ano Novo"}`);
+    linhas.push("*Ocasião:* Ano Novo");
     linhas.push(`*Cliente:* ${nome.trim()}`);
     linhas.push(`*WhatsApp:* ${whatsapp.trim()}`);
     linhas.push("");
@@ -540,7 +532,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
         c.opcoes.forEach((op) => {
           const idx = comboOp[c.id]?.[op.id] ?? 0;
           const escolha = op.options[idx]?.label ?? op.options[0]?.label ?? "";
-          linhas.push(`   ${op.label}: ${escolha}`);
+          const extra = (op.options[idx]?.extra ?? 0) * q;
+          linhas.push(`   ${op.label}: ${escolha}${extra ? ` (+${brl(extra)})` : ""}`);
         });
       });
       linhas.push("");
@@ -564,15 +557,8 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
 
     linhas.push(`*Total estimado:* ${brl(total)}`);
     linhas.push("");
-    if (natal) {
-      linhas.push(`*Retirada:* ${RETIRADA}`);
-      linhas.push(`*Endereço:* ${ENDERECO}`);
-    } else {
-      linhas.push(
-        `*Retirada:* ${RETIRADA_ANO_NOVO} (horário a confirmar com a loja)`,
-      );
-      linhas.push(`*Endereço:* ${ENDERECO}`);
-    }
+    linhas.push(`*Retirada:* ${RETIRADA_ANO_NOVO} (horário a confirmar com a loja)`);
+    linhas.push(`*Endereço:* ${ENDERECO}`);
     linhas.push("");
     linhas.push(textoConsentimento);
 
@@ -633,8 +619,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
     >
       {/* 1. Faixa de capacidade */}
       <p className="bg-wine-deep px-4 py-2.5 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.16em] text-wine-foreground sm:text-xs">
-        Encomendas: Natal até 22/12 · Ano Novo até 29/12 — ou até atingirmos o
-        limite artesanal
+        Encomendas de Ano Novo até 29/12 · Retirada em 31/12 — ou até atingirmos o limite artesanal
       </p>
 
       {/* 2. Cabeçalho */}
@@ -653,7 +638,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 Assados Tia Cida
               </span>
               <span className="block truncate text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta-deep sm:text-[11px]">
-                Ceias de fim de ano
+                Ceias de Ano Novo
               </span>
             </span>
           </a>
@@ -685,14 +670,14 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
         <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:pb-28 lg:pt-20">
           <div className="lg:col-span-5 lg:pt-8">
             <p className="inline-flex items-center gap-2 rounded-full border border-wine/30 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-wine">
-              Natal e Ano Novo 2026 · Curitiba
+              Réveillon 2027 · Curitiba
             </p>
             <h1 className="mt-6 font-natal text-[2.7rem] font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.1rem]">
-              A ceia da família,{" "}
-              <em className="text-wine">com o carinho de sempre.</em>
+              Sua ceia de Ano Novo,{" "}
+              <em className="text-wine">sem horas na cozinha.</em>
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-cocoa/80">
-              Encomende sua ceia de Natal ou Ano Novo em Curitiba. A gente
+              Encomende sua ceia de Ano Novo em Curitiba até 29/12. A gente
               prepara frango assado, acompanhamentos e sobremesas com receita
               de família. Você retira na loja, no Lindóia.
             </p>
@@ -774,7 +759,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               </h2>
             </div>
             <p className="text-base leading-relaxed text-cocoa/75 lg:col-span-4 lg:col-start-9">
-              Três combos, o mesmo cardápio para o Natal e para o Ano Novo.
+              Três combos para a virada do ano, ou monte sua ceia com os itens avulsos.
               Toque em + para somar ao pedido e escolha as opções de cada um.
             </p>
           </div>
@@ -963,47 +948,13 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-6 lg:col-span-6">
               <fieldset>
-                <legend className={rotulo}>Para qual ocasião? *</legend>
-                <div className="mt-2 grid grid-cols-2 gap-3">
-                  {(
-                    [
-                      ["natal", "Natal", "Retirada em 24/12"],
-                      ["ano-novo", "Ano Novo", "Retirada em 31/12"],
-                    ] as const
-                  ).map(([valor, titulo, apoio]) => (
-                    <label
-                      key={valor}
-                      className={cn(
-                        "cursor-pointer border px-4 py-3 transition",
-                        ocasiao === valor
-                          ? "border-wine bg-wine text-wine-foreground"
-                          : "border-cocoa/25 bg-natal-card hover:border-cocoa/50",
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        name="ocasiao"
-                        value={valor}
-                        checked={ocasiao === valor}
-                        onChange={() => setOcasiao(valor)}
-                        className="sr-only"
-                      />
-                      <span className="block font-natal text-xl font-medium">
-                        {titulo}
-                      </span>
-                      <span className="block text-xs font-semibold opacity-85">
-                        {apoio}
-                      </span>
-                    </label>
-                  ))}
+                <legend className={rotulo}>Sua encomenda</legend>
+                <div className="mt-2 border border-wine bg-wine px-4 py-3 text-wine-foreground">
+                  <span className="block font-natal text-xl font-medium">Ano Novo</span>
+                  <span className="block text-xs font-semibold opacity-85">Retirada em 31/12</span>
                 </div>
-                <p
-                  data-testid="regra-ocasiao"
-                  className="mt-3 border-l-2 border-gold pl-3 text-sm leading-relaxed text-cocoa/80"
-                >
-                  {natal
-                    ? `Encomendas até ${PRAZO_ENCOMENDA} ou até o limite artesanal. Retirada na loja em ${RETIRADA}.`
-                    : `Encomendas até ${PRAZO_ANO_NOVO} ou até o limite artesanal. Retirada na loja em ${RETIRADA_ANO_NOVO}; a loja confirma o horário no WhatsApp.`}
+                <p data-testid="regra-ocasiao" className="mt-3 border-l-2 border-gold pl-3 text-sm leading-relaxed text-cocoa/80">
+                  Encomendas até {PRAZO_ANO_NOVO} ou até o limite artesanal. Retirada na loja em {RETIRADA_ANO_NOVO}; a loja confirma o horário no WhatsApp.
                 </p>
               </fieldset>
 
@@ -1067,7 +1018,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                       Resumo do pedido
                     </h3>
                     <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-pine">
-                      {natal ? "Natal" : "Ano Novo"}
+                      Ano Novo
                     </span>
                   </div>
 
@@ -1275,7 +1226,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
             <div className="border border-cocoa/30 p-1 lg:col-span-7">
               <div className="h-full border border-cocoa/15 bg-natal-card p-6 sm:p-8">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-wine">
-                  Ceia de Natal
+                  Ceia de Ano Novo
                 </p>
                 <h3 className="mt-2 font-natal text-3xl font-medium">
                   Prazo, retirada e sinal
@@ -1284,15 +1235,14 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                   <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
                     <dt className={rotulo}>Encomendas</dt>
                     <dd>
-                      Até <strong>{PRAZO_ENCOMENDA}</strong> ou até a capacidade
+                      Até <strong>{PRAZO_ANO_NOVO}</strong> ou até a capacidade
                       artesanal acabar.
                     </dd>
                   </div>
                   <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
                     <dt className={rotulo}>Retirada</dt>
                     <dd>
-                      Apenas em <strong>24/12/2026, das 14h às 18h</strong>, na
-                      loja. Não há entrega.
+                      Em <strong>{RETIRADA_ANO_NOVO}</strong>, na loja, com horário a confirmar pelo WhatsApp. Não há entrega.
                     </dd>
                   </div>
                   <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
@@ -1326,7 +1276,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
                 Ceia de Ano Novo
               </p>
               <h3 className="mt-2 font-natal text-3xl font-medium">
-                Mesmo cardápio, outra data
+                Reserve com antecedência
               </h3>
               <dl className="mt-5 divide-y divide-wine-foreground/20 text-base">
                 <div className="py-3.5">
@@ -1406,9 +1356,7 @@ export function NatalLanding({ standalone = false }: { standalone?: boolean }) {
               Monte seu pedido pelo WhatsApp
             </a>
             <p className="mt-5 text-sm font-semibold text-wine-foreground/85">
-              Natal: encomendas até 22/12, retirada em 24/12 · Ano Novo:
-              encomendas até 29/12, retirada em 31/12 · ou até o limite
-              artesanal
+              Encomendas até 29/12 · Retirada em 31/12 · ou até o limite artesanal
             </p>
           </div>
         </section>

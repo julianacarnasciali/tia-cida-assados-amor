@@ -10,11 +10,11 @@ export const isNatalHost = (hostname: string) =>
 
 export const CEIA_CANONICAL = `${SITE_PRINCIPAL}/`;
 
-const TITULO = "Ceias de Natal e Ano Novo 2026 em Curitiba | Assados Tia Cida";
+const TITULO = "Ceias de Ano Novo 2027 em Curitiba | Assados Tia Cida";
 const DESCRICAO =
-  "Encomende sua ceia de Natal ou Ano Novo com frango assado, acompanhamentos e sobremesas. Retirada no Lindóia, em Curitiba, nos dias 24 e 31/12.";
+  "Encomende sua ceia de Ano Novo com frango assado, acompanhamentos e sobremesas até 29/12. Retirada no Lindóia, em Curitiba, em 31/12.";
 const DESCRICAO_SOCIAL =
-  "A ceia da família, com o carinho de sempre. Monte seu pedido de Natal ou Ano Novo e envie pelo WhatsApp.";
+  "Sua ceia de Réveillon sem horas na cozinha. Monte seu pedido de Ano Novo e retire em 31/12 no Lindóia.";
 
 /** Metadados da campanha; `url` é o endereço público da página que os exibe. */
 export function natalHead(url: string) {
@@ -79,9 +79,9 @@ export function natalHead(url: string) {
           "@context": "https://schema.org",
           "@type": "Menu",
           "@id": `${url}#menu-ceias`,
-          name: "Ceias de fim de ano — Assados Tia Cida",
+          name: "Ceias de Ano Novo — Assados Tia Cida",
           description:
-            "Combos e itens avulsos para as ceias de Natal e Ano Novo, apenas para retirada na loja.",
+            "Combos e itens avulsos para a ceia de Ano Novo, apenas para retirada na loja.",
           inLanguage: "pt-BR",
           url: `${url}#cardapio`,
           hasMenuSection: [
@@ -96,7 +96,7 @@ export function natalHead(url: string) {
                     "1 coxa com sobrecoxa assada, 1 arroz individual à escolha, 1 maionese de batata 250 g, 1 farofinha 100 g e 1 sobremesa individual.",
                   offers: {
                     "@type": "Offer",
-                    price: "46.90",
+                    price: "59.90",
                     priceCurrency: "BRL",
                   },
                 },
@@ -107,7 +107,7 @@ export function natalHead(url: string) {
                     "Serve 4 a 6: frango assado recheado com farofa, 2 arrozes grandes, maionese de batata grande, 2 batatas assadas grandes, 4 farofinhas e 2 sobremesas grandes.",
                   offers: {
                     "@type": "Offer",
-                    price: "199.90",
+                    price: "264.90",
                     priceCurrency: "BRL",
                   },
                 },
@@ -118,7 +118,7 @@ export function natalHead(url: string) {
                     "Serve em média 8: frango assado recheado com farofa, 1 carne à escolha, 3 porções grandes de arroz, 2 porções grandes de maionese de batata, 2 porções de batata assada, 4 farofinhas e 2 sobremesas grandes.",
                   offers: {
                     "@type": "Offer",
-                    price: "349.90",
+                    price: "429.90",
                     priceCurrency: "BRL",
                   },
                 },
