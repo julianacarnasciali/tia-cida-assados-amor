@@ -215,8 +215,8 @@ const AVULSOS: Avulso[] = [
   a("lombo-440", "Lombo suíno com abacaxi e bacon — 440 g", 65.89, AV, lomboFoto),
   a("lombo-880", "Lombo suíno com abacaxi e bacon — 880 g", 120.89, AV, lomboFoto),
 
-  a("lentilha-400", "Lentilha da Prosperidade com costelinha defumada e paio — 400 g", 34.90, AC, lentilhaFoto),
-  a("lentilha-800", "Lentilha da Prosperidade com costelinha defumada e paio — 800 g", 64.90, AC, lentilhaFoto),
+  a("lentilha-400", "Lentilha da Prosperidade com costelinha defumada e paio — 400 g", 44.90, AC, lentilhaFoto),
+  a("lentilha-800", "Lentilha da Prosperidade com costelinha defumada e paio — 800 g", 74.90, AC, lentilhaFoto),
   a("arroz-branco-ind", "Arroz branco individual 150 g", 8.69, AC, arrozBrancoFoto),
   a("arroz-branco-grande", "Arroz branco grande 350 g", 14.19, AC, arrozBrancoFoto),
   a("arroz-grega-ind", "Arroz à grega individual 160 g", 10.89, AC, arrozGregaFoto),
